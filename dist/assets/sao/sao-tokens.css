@@ -171,11 +171,6 @@
   filter: grayscale(1);
   opacity: 0.62;
 }
-:root[data-appearance="dark"] .server-card.is-offline .os-logo,
-:root[data-appearance="dark"] .compact-node-card.is-offline .os-logo {
-  filter: grayscale(0.55) brightness(1.55);
-  opacity: 0.78;
-}
 
 .mao-progress-container .mao-node-block.is-online {
   background: var(--sao-status-ok) !important;

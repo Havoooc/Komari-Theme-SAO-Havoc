@@ -517,8 +517,8 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
 }
 :root[data-appearance="dark"] .server-card.is-offline .server-card-header .os-logo,
 :root[data-appearance="dark"] .compact-node-card.is-offline .compact-node-header .os-logo {
-  filter: grayscale(0.6) brightness(1.35) contrast(1.05);
-  opacity: 0.92;
+  filter: brightness(0) invert(0.86) !important;
+  opacity: 0.88 !important;
 }
 
 /* Mobile Compact Header Billing & Summary Strip (#3) */
