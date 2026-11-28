@@ -1,0 +1,155 @@
+/* Single Source of Truth for SAO-Havoc custom design tokens (light + dark themes). */
+
+:root {
+  --sao-text-strong: #0f172a;
+  --sao-text-sub: #475569;
+  --sao-text-muted: #64748b;
+
+  --sao-surface-tile: #f8fafc;
+  --sao-surface-card: rgba(255, 255, 255, 0.78);
+  --sao-surface-pill: #f8fafc;
+  --sao-surface-tabs: rgba(0, 0, 0, 0.05);
+  --sao-surface-tab-active: #ffffff;
+  --sao-surface-tip: rgba(15, 23, 42, 0.94);
+
+  --sao-border-subtle: rgba(15, 23, 42, 0.065);
+  --sao-border-card: rgba(255, 255, 255, 0.9);
+  --sao-border-tabs: rgba(0, 0, 0, 0.07);
+  --sao-border-console: #e2e8f0;
+  --sao-track-bg: rgba(15, 23, 42, 0.075);
+  --sao-cell-empty: rgba(15, 23, 42, 0.055);
+  --sao-dot-empty: rgba(15, 23, 42, 0.09);
+
+  --sao-console-bg: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.045) 0%,
+    rgba(248, 250, 252, 0.9) 50%,
+    rgba(5, 150, 105, 0.045) 100%
+  );
+  --sao-console-up-badge-bg: rgba(37, 99, 235, 0.11);
+  --sao-console-up-badge-fg: #2563eb;
+  --sao-console-up-rate: #1d4ed8;
+  --sao-console-dn-badge-bg: rgba(5, 150, 105, 0.11);
+  --sao-console-dn-badge-fg: #059669;
+  --sao-console-dn-rate: #047857;
+
+  --sao-rt-excellent-fg: #1f8a5b;
+  --sao-rt-excellent-bg: rgba(16, 185, 129, 0.08);
+  --sao-rt-good-fg: #4f7de8;
+  --sao-rt-good-bg: rgba(59, 130, 246, 0.075);
+  --sao-rt-standard-fg: #64748b;
+  --sao-rt-standard-bg: rgba(15, 23, 42, 0.042);
+  --sao-rt-pending-fg: #b87814;
+  --sao-rt-pending-bg: rgba(245, 158, 11, 0.08);
+
+  --sao-cpu-bg: rgba(59, 130, 246, 0.12);
+  --sao-cpu-fg: #2563eb;
+  --sao-ram-bg: rgba(139, 92, 246, 0.12);
+  --sao-ram-fg: #7c3aed;
+  --sao-disk-bg: rgba(249, 115, 22, 0.12);
+  --sao-disk-fg: #ea580c;
+  --sao-load-bg: rgba(236, 72, 153, 0.12);
+  --sao-load-fg: #db2777;
+
+  --sao-hm-lv1: #cfe6ff;
+  --sao-hm-lv2: #7cc0ff;
+  --sao-hm-lv3: #2684ff;
+  --sao-hm-lv4: #0b4fd4;
+
+  --sao-accent-blue: #2563eb;
+  --sao-accent-green: #059669;
+  --sao-bk-ok: #10b981;
+  --sao-bk-fail: #ef4444;
+  --sao-flag-ring: rgba(0, 0, 0, 0.16);
+}
+
+:root[data-appearance="dark"] {
+  --progress-bg: #35353c !important;
+
+  --sao-text-strong: #f8fafc;
+  --sao-text-sub: #d4d4d8;
+  --sao-text-muted: #a1a1aa;
+
+  --sao-surface-tile: rgba(255, 255, 255, 0.032);
+  --sao-surface-card: #1c1c1f;
+  --sao-surface-pill: rgba(255, 255, 255, 0.055);
+  --sao-surface-tabs: rgba(255, 255, 255, 0.06);
+  --sao-surface-tab-active: #27272a;
+
+  --sao-border-subtle: rgba(255, 255, 255, 0.075);
+  --sao-border-card: rgba(255, 255, 255, 0.08);
+  --sao-border-tabs: rgba(255, 255, 255, 0.09);
+  --sao-border-console: rgba(255, 255, 255, 0.085);
+  --sao-track-bg: rgba(255, 255, 255, 0.08);
+  --sao-cell-empty: rgba(255, 255, 255, 0.06);
+  --sao-dot-empty: rgba(255, 255, 255, 0.09);
+
+  --sao-console-bg: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.085) 0%,
+    rgba(24, 24, 27, 0.6) 50%,
+    rgba(16, 185, 129, 0.085) 100%
+  );
+  --sao-console-up-badge-bg: rgba(96, 165, 250, 0.16);
+  --sao-console-up-badge-fg: #60a5fa;
+  --sao-console-up-rate: #93c5fd;
+  --sao-console-dn-badge-bg: rgba(52, 211, 153, 0.16);
+  --sao-console-dn-badge-fg: #34d399;
+  --sao-console-dn-rate: #6ee7b7;
+
+  --sao-rt-excellent-fg: #52c997;
+  --sao-rt-excellent-bg: rgba(52, 211, 153, 0.11);
+  --sao-rt-good-fg: #7ca7f8;
+  --sao-rt-good-bg: rgba(96, 165, 250, 0.11);
+  --sao-rt-standard-fg: #94a3b8;
+  --sao-rt-standard-bg: rgba(255, 255, 255, 0.055);
+  --sao-rt-pending-fg: #e2b24a;
+  --sao-rt-pending-bg: rgba(251, 191, 36, 0.1);
+
+  --sao-cpu-bg: rgba(96, 165, 250, 0.15);
+  --sao-cpu-fg: #60a5fa;
+  --sao-ram-bg: rgba(167, 139, 250, 0.15);
+  --sao-ram-fg: #a78bfa;
+  --sao-disk-bg: rgba(251, 146, 60, 0.15);
+  --sao-disk-fg: #fb923c;
+  --sao-load-bg: rgba(244, 114, 182, 0.15);
+  --sao-load-fg: #f472b6;
+
+  --sao-hm-lv1: rgba(59, 130, 246, 0.24);
+  --sao-hm-lv2: rgba(59, 130, 246, 0.5);
+  --sao-hm-lv3: #3b82f6;
+  --sao-hm-lv4: #60a5fa;
+
+  --sao-accent-blue: #60a5fa;
+  --sao-accent-green: #34d399;
+  --sao-flag-ring: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-appearance="dark"] .server-card:hover,
+:root[data-appearance="dark"] .compact-node-card:hover,
+:root[data-appearance="dark"] .mini-node-card:hover {
+  background: #222226 !important;
+  --progress-bg: #3f3f46 !important;
+}
+
+@media (hover: none) {
+  .server-card:hover,
+  .compact-node-card:hover,
+  .mini-node-card:hover {
+    transform: none !important;
+  }
+  :root:not([data-appearance="dark"]) .server-card:hover,
+  :root:not([data-appearance="dark"]) .compact-node-card:hover,
+  :root:not([data-appearance="dark"]) .mini-node-card:hover {
+    background: var(--surface, #ffffff) !important;
+    border-color: rgba(24, 24, 27, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  }
+  :root[data-appearance="dark"] .server-card:hover,
+  :root[data-appearance="dark"] .compact-node-card:hover,
+  :root[data-appearance="dark"] .mini-node-card:hover {
+    background: var(--surface, #1c1c1f) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+}
