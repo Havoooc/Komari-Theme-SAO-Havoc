@@ -192,7 +192,7 @@ function readDesktopTrafficStat(stat) {
   return { val: val || "0", unit, total };
 }
 
-function syncNetConsole(container, up, dn, outT, inT) {
+function syncNetConsole(container, up, dn, outT, inT, isOffline = false) {
   let con = container.querySelector(":scope > .sao-net-console");
   if (!con) {
     con = document.createElement("div");
@@ -201,23 +201,55 @@ function syncNetConsole(container, up, dn, outT, inT) {
       '<div class="sao-net-wing is-up"><span class="sao-net-badge" aria-hidden="true">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>' +
       '</span><div class="sao-net-data"><span class="sao-net-rate tabular"><span class="sao-net-up-v"></span><span class="sao-net-unit sao-net-up-u"></span></span>' +
-      '<span class="sao-net-sub">上行 · 出站 <strong class="sao-net-out-t tabular"></strong></span></div></div>' +
+      '<span class="sao-net-sub"><span class="sao-net-dir-long">上行 · </span>出站 <strong class="sao-net-out-t tabular"></strong></span></div></div>' +
       '<div class="sao-net-console-div" aria-hidden="true"></div>' +
       '<div class="sao-net-wing is-down"><span class="sao-net-badge" aria-hidden="true">' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>' +
       '</span><div class="sao-net-data"><span class="sao-net-rate tabular"><span class="sao-net-dn-v"></span><span class="sao-net-unit sao-net-dn-u"></span></span>' +
-      '<span class="sao-net-sub">下行 · 入站 <strong class="sao-net-in-t tabular"></strong></span></div></div>';
+      '<span class="sao-net-sub"><span class="sao-net-dir-long">下行 · </span>入站 <strong class="sao-net-in-t tabular"></strong></span></div></div>';
     container.appendChild(con);
   }
-  const sig = `${up.val}|${up.unit}|${dn.val}|${dn.unit}|${outT}|${inT}`;
+  con.classList.toggle("is-offline-snap", isOffline);
+  const upV = isOffline ? "--" : up.val;
+  const upU = isOffline ? "" : up.unit;
+  const dnV = isOffline ? "--" : dn.val;
+  const dnU = isOffline ? "" : dn.unit;
+  const sig = `${isOffline}|${upV}|${upU}|${dnV}|${dnU}|${outT}|${inT}`;
   if (con.dataset.sig !== sig) {
     con.dataset.sig = sig;
-    con.querySelector(".sao-net-up-v").textContent = up.val;
-    con.querySelector(".sao-net-up-u").textContent = up.unit;
-    con.querySelector(".sao-net-dn-v").textContent = dn.val;
-    con.querySelector(".sao-net-dn-u").textContent = dn.unit;
+    con.querySelector(".sao-net-up-v").textContent = upV;
+    con.querySelector(".sao-net-up-u").textContent = upU;
+    con.querySelector(".sao-net-dn-v").textContent = dnV;
+    con.querySelector(".sao-net-dn-u").textContent = dnU;
     con.querySelector(".sao-net-out-t").textContent = outT;
     con.querySelector(".sao-net-in-t").textContent = inT;
+  }
+}
+
+function decorateOfflineCards(root) {
+  for (const card of root.querySelectorAll(".server-card, .compact-node-card")) {
+    const isOffline = card.classList.contains("is-offline");
+    const existing = card.querySelector(".sao-offline-badge");
+    if (!isOffline) {
+      if (existing) existing.remove();
+      continue;
+    }
+    const targetRow = card.classList.contains("server-card")
+      ? card.querySelector(".server-card-subtitle-row, .server-card-title-row")
+      : card.querySelector(".compact-node-chip-row, .compact-node-title-row");
+    if (!targetRow) continue;
+    if (!existing) {
+      const badge = document.createElement("span");
+      badge.className = "sao-offline-badge";
+      badge.innerHTML = '<i aria-hidden="true"></i><span>离线</span>';
+      if (card.classList.contains("compact-node-card")) {
+        const bill = targetRow.querySelector(".sao-mob-head-bill");
+        if (bill) targetRow.insertBefore(badge, bill);
+        else targetRow.appendChild(badge);
+      } else {
+        targetRow.appendChild(badge);
+      }
+    }
   }
 }
 
@@ -227,13 +259,15 @@ function decorateTrafficAndCompact(root) {
     if (stats.length < 2) continue;
     const up = readDesktopTrafficStat(stats[0]);
     const dn = readDesktopTrafficStat(stats[1]);
+    const isOffline = Boolean(sec.closest(".server-card")?.classList.contains("is-offline"));
     sec.classList.add("has-sao-net-console");
-    syncNetConsole(sec, up, dn, up.total, dn.total);
+    syncNetConsole(sec, up, dn, up.total, dn.total, isOffline);
   }
 
   for (const card of root.querySelectorAll(".compact-node-card")) {
     const strip = card.querySelector(".compact-node-info-strip");
     if (!strip) continue;
+    const isOffline = card.classList.contains("is-offline");
     const rateTile = strip.querySelector('[aria-label="实时速率"]');
     if (rateTile) {
       const rateRows = rateTile.querySelectorAll(".compact-node-info-row");
@@ -243,7 +277,7 @@ function decorateTrafficAndCompact(root) {
       const outT = totRows[0] ? (totRows[0].querySelector(".compact-node-info-row-value")?.textContent || "--").trim() : "--";
       const inT = totRows[1] ? (totRows[1].querySelector(".compact-node-info-row-value")?.textContent || "--").trim() : "--";
       strip.classList.add("has-sao-mob-net");
-      syncNetConsole(strip, up, dn, outT, inT);
+      syncNetConsole(strip, up, dn, outT, inT, isOffline);
     }
 
     const chipRow = card.querySelector(".compact-node-chip-row");
@@ -308,6 +342,7 @@ export function renderCardDecorators(routeData, root = document) {
   decorateHealthTiles(root);
   decorateTrafficAndCompact(root);
   decoratePriceChips(root);
+  decorateOfflineCards(root);
   for (const card of root.querySelectorAll(".server-card, .compact-node-card, .mini-node-card")) {
     const id = extractNodeId(card);
     if (!id) continue;

@@ -81,7 +81,7 @@ export function formatTileSpec(metricKey, detail, numVal, cpuCores) {
     const [, v1, u1, v2, u2] = m;
     const up1 = u1.toUpperCase();
     const up2 = u2.toUpperCase();
-    return up1 === up2 ? `${v1} / ${v2} ${up2}` : `${v1}${shortUnit(u1)} / ${v2}${shortUnit(u2)}`;
+    return up1 === up2 ? `${v1} / ${v2} ${up2}` : `${v1} ${shortUnit(u1)} / ${v2} ${shortUnit(u2)}`;
   }
   return d;
 }

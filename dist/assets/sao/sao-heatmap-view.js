@@ -234,14 +234,19 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       monthsEl.innerHTML = labels.map((m) => `<span>${escapeHtml(m)}</span>`).join("");
     }
 
+    const bodyEl = card.querySelector(".sao-hm-body");
     const scroller = card.querySelector(".sao-hm-scroll");
-    if (scroller && !scroller.dataset.scrolledInit) {
-      win.requestAnimationFrame(() => {
-        if (scroller.scrollWidth > scroller.clientWidth) {
-          scroller.scrollLeft = scroller.scrollWidth;
-          scroller.dataset.scrolledInit = "1";
+    if (scroller && bodyEl) {
+      const syncScrollState = () => {
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll > 2 && !scroller.dataset.userScrolled) {
+          scroller.scrollLeft = maxScroll;
         }
-      });
+        const curMax = scroller.scrollWidth - scroller.clientWidth;
+        bodyEl.classList.toggle("can-scroll-left", curMax > 2 && scroller.scrollLeft > 4);
+        bodyEl.classList.toggle("can-scroll-right", curMax > 2 && scroller.scrollLeft < curMax - 4);
+      };
+      win.requestAnimationFrame(syncScrollState);
     }
   }
 
@@ -269,7 +274,7 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       <div class="sao-hm-body"><div class="sao-hm-scroll"><div class="sao-hm-bk-track"></div><div class="sao-hm-grid"></div><div class="sao-hm-months"></div></div></div>
       <div class="sao-hm-foot">
         <div class="sao-hm-summary">正在汇总...</div>
-        <div class="sao-hm-legend"><span>少</span><i></i><i data-lv="1"></i><i data-lv="2"></i><i data-lv="3"></i><i data-lv="4"></i><span>多</span></div>
+        <div class="sao-hm-legend"><span class="sao-hm-bk-legend"><b></b>云备份</span><span class="sao-hm-legend-sep" aria-hidden="true"></span><span>少</span><i></i><i data-lv="1"></i><i data-lv="2"></i><i data-lv="3"></i><i data-lv="4"></i><span>多</span></div>
       </div>`;
 
     card.querySelectorAll(".sao-hm-tab").forEach((btn) => {
@@ -280,7 +285,28 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       });
     });
 
+    const bodyEl = card.querySelector(".sao-hm-body");
     const scroller = card.querySelector(".sao-hm-scroll");
+    const updateMasks = () => {
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      bodyEl.classList.toggle("can-scroll-left", maxScroll > 2 && scroller.scrollLeft > 4);
+      bodyEl.classList.toggle("can-scroll-right", maxScroll > 2 && scroller.scrollLeft < maxScroll - 4);
+    };
+    const markUserScrolled = () => { scroller.dataset.userScrolled = "1"; };
+    scroller.addEventListener("pointerdown", markUserScrolled, { passive: true });
+    scroller.addEventListener("touchstart", markUserScrolled, { passive: true });
+    scroller.addEventListener("wheel", markUserScrolled, { passive: true });
+    scroller.addEventListener("scroll", updateMasks, { passive: true });
+    if (typeof win.ResizeObserver === "function") {
+      new win.ResizeObserver(() => {
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll > 2 && !scroller.dataset.userScrolled) {
+          scroller.scrollLeft = maxScroll;
+        }
+        updateMasks();
+      }).observe(scroller);
+    }
+
     scroller.addEventListener("mouseover", (e) => {
       const target = e.target.closest(".sao-hm-cell, .sao-hm-bk-dot");
       if (target?.dataset.tip) showTooltip(target, target.dataset.tip);

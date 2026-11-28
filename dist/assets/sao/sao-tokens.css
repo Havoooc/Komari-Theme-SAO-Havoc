@@ -70,19 +70,19 @@
   --sao-text-sub: #d4d4d8;
   --sao-text-muted: #a1a1aa;
 
-  --sao-surface-tile: rgba(255, 255, 255, 0.032);
+  --sao-surface-tile: rgba(255, 255, 255, 0.048);
   --sao-surface-card: #1c1c1f;
   --sao-surface-pill: rgba(255, 255, 255, 0.055);
   --sao-surface-tabs: rgba(255, 255, 255, 0.06);
   --sao-surface-tab-active: #27272a;
 
-  --sao-border-subtle: rgba(255, 255, 255, 0.075);
-  --sao-border-card: rgba(255, 255, 255, 0.08);
-  --sao-border-tabs: rgba(255, 255, 255, 0.09);
-  --sao-border-console: rgba(255, 255, 255, 0.085);
-  --sao-track-bg: rgba(255, 255, 255, 0.08);
-  --sao-cell-empty: rgba(255, 255, 255, 0.06);
-  --sao-dot-empty: rgba(255, 255, 255, 0.09);
+  --sao-border-subtle: rgba(255, 255, 255, 0.085);
+  --sao-border-card: rgba(255, 255, 255, 0.11);
+  --sao-border-tabs: rgba(255, 255, 255, 0.1);
+  --sao-border-console: rgba(255, 255, 255, 0.095);
+  --sao-track-bg: rgba(255, 255, 255, 0.14);
+  --sao-cell-empty: rgba(255, 255, 255, 0.09);
+  --sao-dot-empty: rgba(255, 255, 255, 0.14);
 
   --sao-console-bg: linear-gradient(
     90deg,
@@ -129,7 +129,26 @@
 :root[data-appearance="dark"] .compact-node-card:hover,
 :root[data-appearance="dark"] .mini-node-card:hover {
   background: #222226 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
   --progress-bg: #3f3f46 !important;
+}
+
+:root[data-appearance="dark"] .os-logo {
+  filter: brightness(1.45) contrast(1.08);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.mao-progress-container .mao-node-block.is-online {
+  background: #10b981 !important;
+}
+:root[data-appearance="dark"] .mao-progress-container .mao-node-block.is-online {
+  background: #22c55e !important;
+}
+
+:root:not([data-appearance="dark"]) .mao-hero-greeting .aurora-text-layer {
+  filter: saturate(1.25) contrast(1.15) brightness(0.92);
 }
 
 @media (hover: none) {

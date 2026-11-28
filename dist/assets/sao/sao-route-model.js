@@ -34,18 +34,21 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
   }
 
   const time = meta?.probed_at;
+  const isStatic = meta?.static === true;
   const ageMs = time ? nowMs - Date.parse(time) : Infinity;
-  const stale = !time || ageMs > STALE_MS;
-  const transientFail = meta?.status === "failed" && ageMs <= TRANSIENT_FAIL_MS;
-  const status = stale
-    ? "已过期"
-    : transientFail
-      ? "最近复测未成功（沿用 24h 内上次成功结果）"
-      : meta?.status === "failed"
-        ? "最近探测失败，沿用历史结果"
-        : meta?.status === "held"
-          ? "变化待确认"
-          : "正常";
+  const stale = !isStatic && (!time || ageMs > STALE_MS);
+  const transientFail = !isStatic && meta?.status === "failed" && ageMs <= TRANSIENT_FAIL_MS;
+  const status = isStatic
+    ? "已登记"
+    : stale
+      ? "已过期"
+      : transientFail
+        ? "最近复测未成功（沿用 24h 内上次成功结果）"
+        : meta?.status === "failed"
+          ? "最近探测失败，沿用历史结果"
+          : meta?.status === "held"
+            ? "变化待确认"
+            : "正常";
 
   const partial = meta?.destination_reached === false || meta?.path_incomplete === true;
   const quality =
@@ -56,7 +59,7 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
         : /(10099|CMI)/i.test(value)
           ? "good"
           : "standard";
-  const tone = stale || (meta?.status !== "ok" && !transientFail) ? "pending" : quality;
+  const tone = isStatic ? quality : stale || (meta?.status !== "ok" && !transientFail) ? "pending" : quality;
 
   const viaNote = meta?.via ? `（${meta.via}）` : "";
   const partialNote = partial ? " · 末跳未完整响应" : "";
@@ -71,6 +74,9 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
   const reasonStr = reasonText ? `；${reasonText}` : "";
   const displayVal = SHORT_ROUTE_MAP[value] || value;
   const isTight = (/[\u4e00-\u9fa5]/.test(displayVal) && displayVal.length >= 4) || displayVal.length >= 5;
+  const detail = isStatic
+    ? `已登记${viaNote}${partialNote}（静态路线）${reasonStr}`
+    : `${status}${viaNote}${partialNote}；最近成功：${timeStr}${reasonStr}`;
 
   return {
     displayVal,
@@ -78,8 +84,10 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
     isTight,
     toneClass: tone + (isTight ? " is-tight" : ""),
     status,
-    detail: `${status}${viaNote}${partialNote}；最近成功：${timeStr}${reasonStr}`,
+    detail,
     partial,
+    isStatic,
+    isStale: stale,
   };
 }
 
