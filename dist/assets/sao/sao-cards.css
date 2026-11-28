@@ -311,11 +311,14 @@
 }
 .sao-mob-price-pill .sao-cur-flag { width: 12px; height: 8.5px; }
 
-.server-card.is-offline .server-card-title-row,
+.server-card.is-offline .server-card-header .os-logo,
+.server-card.is-offline .server-card-title-row > :not(.sao-offline-badge),
 .server-card.is-offline .server-card-subtitle-row > :not(.sao-offline-badge),
 .server-card.is-offline .server-card-actions,
 .server-card.is-offline .server-card-content > :not(.server-card-header),
-.compact-node-card.is-offline .compact-node-header,
+.compact-node-card.is-offline .compact-node-header > :not(.compact-node-title-wrap),
+.compact-node-card.is-offline .compact-node-title-wrap > :not(.compact-node-title-row),
+.compact-node-card.is-offline .compact-node-title-row > :not(.sao-offline-badge),
 .compact-node-card.is-offline .compact-node-chip-row > :not(.sao-offline-badge),
 .compact-node-card.is-offline > :not(.compact-node-header):not(.compact-node-chip-row) {
   filter: grayscale(0.92);
