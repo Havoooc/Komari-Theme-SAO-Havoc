@@ -256,7 +256,7 @@ export function createDashboardView({ document: doc = document } = {}) {
         `<div class="sao-kpi-sub">全站实时上下行合计</div>` +
       `</div>` +
       `<button type="button" class="sao-kpi-card is-clickable" data-sao-jump-trends="1">` +
-        `<div class="sao-kpi-head"><span class="sao-kpi-label">今日流量</span><span class="sao-kpi-link">走势 ▾</span></div>` +
+        `<div class="sao-kpi-head"><span class="sao-kpi-label">今日流量</span><span class="sao-kpi-link">趋势 ▾</span></div>` +
         `<div class="sao-kpi-val tabular">${escapeHtml(todayStr)}</div>` +
         `<div class="sao-kpi-sub tabular">本周 ${escapeHtml(weekStr)}</div>` +
       `</button>` +

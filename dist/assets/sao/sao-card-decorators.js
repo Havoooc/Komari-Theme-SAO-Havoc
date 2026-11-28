@@ -391,7 +391,7 @@ function decorateTrafficQuota(root) {
     if (labelEl && !labelEl.querySelector(".sao-meta-override")) {
       const ov = document.createElement("span");
       ov.className = "sao-meta-override";
-      ov.textContent = "已用";
+      ov.textContent = "已用流量";
       labelEl.classList.add("has-sao-override");
       labelEl.appendChild(ov);
     }
