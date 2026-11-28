@@ -11,6 +11,8 @@ export function isInternalMutation(mutations) {
         (el.closest(".sao-tile-cell") ||
           el.closest(".sao-net-console") ||
           el.closest(".sao-mob-head-bill") ||
+          el.closest(".sao-mob-remain") ||
+          el.closest(".sao-region-all") ||
           el.closest(".sao-hm-card") ||
           el.closest(".sao-hm-tip"))
     );

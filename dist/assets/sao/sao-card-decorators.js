@@ -1,6 +1,6 @@
 /** DOM decorators for health tiles, net console, mobile bill pills, price flags, and route chips. */
 
-import { formatTileSpec } from "./sao-format.js";
+import { formatBytes, formatTileSpec, parseBytesText } from "./sao-format.js";
 import {
   CARRIERS,
   detectCarrierByText,
@@ -265,6 +265,32 @@ function decorateTrafficAndCompact(root) {
   }
 
   for (const card of root.querySelectorAll(".compact-node-card")) {
+    const trafficLabel = card.querySelector(".compact-node-traffic-label");
+    const trafficVal = card.querySelector(".compact-node-traffic-value");
+    if (trafficLabel && trafficVal) {
+      const valText = (trafficVal.textContent || "").trim();
+      const parts = valText.includes("/") ? valText.split("/") : [];
+      const usedB = parts.length >= 2 ? parseBytesText(parts[0]) : 0;
+      const totalB = parts.length >= 2 ? parseBytesText(parts[1]) : 0;
+      let remSpan = trafficLabel.querySelector(":scope > .sao-mob-remain");
+      if (totalB > 0) {
+        const remStr = `剩余 ${formatBytes(Math.max(0, totalB - usedB))}`;
+        if (!remSpan) {
+          remSpan = document.createElement("span");
+          remSpan.className = "sao-mob-remain tabular";
+          trafficLabel.appendChild(remSpan);
+        }
+        trafficLabel.classList.add("has-sao-remain");
+        if (remSpan.dataset.sig !== remStr) {
+          remSpan.dataset.sig = remStr;
+          remSpan.textContent = remStr;
+        }
+      } else {
+        trafficLabel.classList.remove("has-sao-remain");
+        if (remSpan) remSpan.remove();
+      }
+    }
+
     const strip = card.querySelector(".compact-node-info-strip");
     if (!strip) continue;
     const isOffline = card.classList.contains("is-offline");
@@ -338,11 +364,54 @@ function decoratePriceChips(root) {
   }
 }
 
+function decorateRegionAllPill(root) {
+  const bar = root.querySelector(".home-region-bar");
+  const capsule = bar?.querySelector(":scope > .home-region-capsule");
+  if (!bar || !capsule) return;
+
+  const chips = [...capsule.querySelectorAll(".home-region-set:first-child .home-region-chip")];
+  let total = 0;
+  for (const chip of chips) {
+    const m = (chip.textContent || "").match(/(\d+)\s*$/);
+    if (m) total += parseInt(m[1], 10);
+  }
+  if (total <= 0) {
+    total = root.querySelectorAll(".server-card, .compact-node-card").length;
+  }
+  const hasActiveChip = chips.some(
+    (c) => c.getAttribute("aria-pressed") === "true" || c.dataset.active === "true" || c.classList.contains("is-active")
+  );
+  const allActive = !hasActiveChip;
+
+  let allBtn = bar.querySelector(":scope > .sao-region-all");
+  if (!allBtn) {
+    allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "sao-region-all";
+    allBtn.innerHTML = '<span>全部</span><span class="sao-region-all-cnt tabular"></span>';
+    allBtn.addEventListener("click", () => {
+      const activeChip = capsule.querySelector(
+        '.home-region-set:first-child .home-region-chip[data-active="true"], .home-region-set:first-child .home-region-chip[aria-pressed="true"]'
+      );
+      if (activeChip) activeChip.click();
+    });
+    bar.insertBefore(allBtn, capsule);
+  }
+
+  const sig = `${total}|${allActive}`;
+  if (allBtn.dataset.sig === sig) return;
+  allBtn.dataset.sig = sig;
+  allBtn.dataset.active = allActive ? "true" : "false";
+  allBtn.setAttribute("aria-pressed", allActive ? "true" : "false");
+  allBtn.querySelector(".sao-region-all-cnt").textContent = String(total);
+}
+
 export function renderCardDecorators(routeData, root = document) {
   decorateHealthTiles(root);
   decorateTrafficAndCompact(root);
   decoratePriceChips(root);
   decorateOfflineCards(root);
+  decorateRegionAllPill(root);
   for (const card of root.querySelectorAll(".server-card, .compact-node-card, .mini-node-card")) {
     const id = extractNodeId(card);
     if (!id) continue;

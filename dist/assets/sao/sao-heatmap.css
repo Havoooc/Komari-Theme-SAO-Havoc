@@ -14,7 +14,7 @@
   padding: 16px 20px 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 11px;
   box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04);
   min-width: 0;
@@ -110,6 +110,18 @@
 
 .mao-hero-side .mao-progress-container { height: 100%; display: flex; flex-direction: column; }
 
+@media (min-width: 640px) {
+  .mao-network-section .mao-realtime-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+@container (min-width: 420px) {
+  .mao-network-section .mao-realtime-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
 .sao-hm-cell {
   border-radius: 3px;
   background: var(--sao-cell-empty);
@@ -140,6 +152,7 @@
 }
 
 .sao-hm-foot {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,7 +193,14 @@
 .sao-hm-tip b { color: #93c5fd; font-weight: 700; }
 
 @media (max-width: 640px) {
-  .sao-hm-card { padding: 13px 14px 12px; gap: 10px; }
+  .mao-dashboard-hero { gap: 10px !important; margin-bottom: 14px !important; padding: 10px !important; }
+  .mao-realtime-chart-canvas-wrap { height: 74px !important; }
+  .sao-hm-card { padding: 11px 12px 10px; gap: 8px; }
+  .sao-hm-card:has(.sao-hm-body.can-scroll-left) .sao-hm-sub::after {
+    content: " · 可左滑";
+    color: var(--sao-accent-blue);
+    font-weight: 600;
+  }
   .sao-hm-bk-track, .sao-hm-grid { min-width: 520px; }
   .sao-hm-grid { grid-template-rows: repeat(7, 11px); gap: 3px; }
   .sao-hm-bk-track { gap: 3px; }
