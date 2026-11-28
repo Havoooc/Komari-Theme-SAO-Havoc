@@ -40,6 +40,12 @@
   .sao-net-wing { gap: 8px; }
   .sao-net-badge { width: 26px; height: 26px; }
   .sao-net-rate { font-size: 14.5px; }
+  .multi-ping-columns { grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.84fr) !important; gap: 8px !important; }
+  .multi-ping-metric-head.has-sao-route { gap: 3px; }
+  .multi-ping-metric-head.has-sao-route .multi-ping-name { font-size: 10.5px; }
+  .sao-rt-carrier-dot { width: 4px; height: 4px; }
+  .sao-rt-chip { min-width: 50px; width: auto; height: 16px; padding: 0 3.5px; font-size: 9.2px; gap: 2px; }
+  .sao-rt-chip-arrow { font-size: 8px; }
 }
 
 .sao-rt-chip {
@@ -449,16 +455,15 @@
     box-shadow: none !important;
     padding: 0 2px !important;
   }
-  .compact-node-traffic-body {
+  .compact-node-traffic-body.has-uptime {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     gap: 5px 6px !important;
     width: 100%;
   }
-  .compact-node-traffic-body > .compact-node-traffic-label { order: 1; flex: 0 0 auto; }
-  .compact-node-traffic-label.has-sao-remain > span:not(.sao-mob-remain) { display: none !important; }
-  .compact-node-traffic-body > .compact-node-traffic-uptime {
+  .compact-node-traffic-body.has-uptime > .compact-node-traffic-label { order: 1; flex: 0 0 auto; }
+  .compact-node-traffic-body.has-uptime > .compact-node-traffic-uptime {
     order: 2;
     margin-left: 0 !important;
     flex: 0 0 auto;
@@ -466,22 +471,41 @@
     font-size: 10px !important;
     font-weight: 550 !important;
   }
-  .compact-node-traffic-body > .compact-node-traffic-uptime::before {
+  .compact-node-traffic-body.has-uptime > .compact-node-traffic-uptime::before {
     content: "·";
     margin-right: 4px;
     opacity: 0.65;
   }
-  .compact-node-traffic-body > .compact-node-traffic-value {
+  .compact-node-traffic-body.has-uptime > .compact-node-traffic-value {
     order: 3;
     margin-left: auto;
     text-align: right;
     font-size: 11px !important;
   }
-  .compact-node-traffic-body > .compact-node-gauge-track {
+  .compact-node-traffic-body.has-uptime > .compact-node-gauge-track {
     order: 4;
     flex: 1 0 100% !important;
     width: 100% !important;
   }
+  .compact-node-traffic-body:not(.has-uptime) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    width: 100%;
+  }
+  .compact-node-traffic-body:not(.has-uptime) > .compact-node-traffic-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .compact-node-traffic-body:not(.has-uptime) .compact-node-traffic-value {
+    margin-left: auto;
+    text-align: right;
+    font-size: 11px !important;
+  }
+  .compact-node-traffic-label.has-sao-remain > span:not(.sao-mob-remain) { display: none !important; }
 }
 
 @media (max-width: 440px) {
