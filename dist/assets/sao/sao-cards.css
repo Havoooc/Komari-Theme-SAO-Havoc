@@ -490,6 +490,7 @@
   .compact-node-traffic-body:not(.has-uptime) {
     display: flex !important;
     flex-direction: column !important;
+    align-items: stretch !important;
     gap: 5px !important;
     width: 100%;
   }
@@ -498,6 +499,9 @@
     align-items: center !important;
     justify-content: space-between !important;
     gap: 8px !important;
+    width: 100% !important;
+  }
+  .compact-node-traffic-body:not(.has-uptime) > .compact-node-gauge-track {
     width: 100% !important;
   }
   .compact-node-traffic-body:not(.has-uptime) .compact-node-traffic-value {
