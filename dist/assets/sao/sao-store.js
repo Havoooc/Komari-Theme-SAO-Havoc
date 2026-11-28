@@ -3,32 +3,17 @@
 const POLL_INTERVAL_MS = 180_000;
 const MIN_REFRESH_GAP_MS = 60_000;
 
-const INTERNAL_CONTAINERS = [
-  ".sao-tile-cell",
-  ".sao-net-console",
-  ".sao-mob-head-bill",
-  ".sao-hm-card",
-  ".sao-hm-tip",
-  ".sao-kpi-strip",
-  ".sao-nav-summary",
-  ".sao-offline-banner",
-  ".sao-mob-summary",
-  ".sao-ping-head",
-  ".sao-quota-head",
-  ".sao-route-legend",
-  ".sao-route-legend-pop",
-  ".sao-meta-override",
-  ".sao-price-norm",
-  ".sao-rt-chip",
-  ".sao-rt-carrier-tag",
-  ".sao-offline-badge",
-  ".sao-mob-expand-btn",
-];
-
 export function isInternalMutation(mutations) {
   return mutations.every((m) => {
     const el = m.target?.nodeType === 1 ? m.target : m.target?.parentElement;
-    return Boolean(el && INTERNAL_CONTAINERS.some((sel) => el.closest(sel)));
+    return Boolean(
+      el &&
+        (el.closest(".sao-tile-cell") ||
+          el.closest(".sao-net-console") ||
+          el.closest(".sao-mob-head-bill") ||
+          el.closest(".sao-hm-card") ||
+          el.closest(".sao-hm-tip"))
+    );
   });
 }
 

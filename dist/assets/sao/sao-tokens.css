@@ -1,38 +1,22 @@
 /* Single Source of Truth for SAO-Havoc custom design tokens (light + dark themes). */
 
 :root {
-  --sao-fs-10: 10px;
-  --sao-fs-11: 11px;
-  --sao-fs-12: 12px;
-  --sao-fs-13: 13px;
-  --sao-fs-15: 15px;
-  --sao-fs-17: 17px;
-  --sao-fs-22: 22px;
-
-  --sao-status-ok: #059669;
-  --sao-status-ok-bg: rgba(16, 185, 129, 0.1);
-  --sao-status-warn: #d97706;
-  --sao-status-warn-bg: rgba(245, 158, 11, 0.12);
-  --sao-status-crit: #dc2626;
-  --sao-status-crit-bg: rgba(239, 68, 68, 0.11);
-  --sao-status-neutral-bg: rgba(15, 23, 42, 0.055);
-
   --sao-text-strong: #0f172a;
   --sao-text-sub: #475569;
   --sao-text-muted: #64748b;
 
   --sao-surface-tile: #f8fafc;
-  --sao-surface-card: rgba(255, 255, 255, 0.86);
-  --sao-surface-pill: #f1f5f9;
+  --sao-surface-card: rgba(255, 255, 255, 0.78);
+  --sao-surface-pill: #f8fafc;
   --sao-surface-tabs: rgba(0, 0, 0, 0.05);
   --sao-surface-tab-active: #ffffff;
   --sao-surface-tip: rgba(15, 23, 42, 0.94);
 
-  --sao-border-subtle: rgba(15, 23, 42, 0.08);
-  --sao-border-card: rgba(15, 23, 42, 0.09);
+  --sao-border-subtle: rgba(15, 23, 42, 0.065);
+  --sao-border-card: rgba(255, 255, 255, 0.9);
   --sao-border-tabs: rgba(0, 0, 0, 0.07);
   --sao-border-console: #e2e8f0;
-  --sao-track-bg: rgba(15, 23, 42, 0.09);
+  --sao-track-bg: rgba(15, 23, 42, 0.075);
   --sao-cell-empty: rgba(15, 23, 42, 0.055);
   --sao-dot-empty: rgba(15, 23, 42, 0.09);
 
@@ -54,18 +38,18 @@
   --sao-rt-good-fg: #4f7de8;
   --sao-rt-good-bg: rgba(59, 130, 246, 0.075);
   --sao-rt-standard-fg: #64748b;
-  --sao-rt-standard-bg: rgba(15, 23, 42, 0.048);
+  --sao-rt-standard-bg: rgba(15, 23, 42, 0.042);
   --sao-rt-pending-fg: #b87814;
   --sao-rt-pending-bg: rgba(245, 158, 11, 0.08);
 
-  --sao-cpu-bg: rgba(59, 130, 246, 0.1);
+  --sao-cpu-bg: rgba(59, 130, 246, 0.12);
   --sao-cpu-fg: #2563eb;
-  --sao-ram-bg: rgba(139, 92, 246, 0.1);
+  --sao-ram-bg: rgba(139, 92, 246, 0.12);
   --sao-ram-fg: #7c3aed;
-  --sao-disk-bg: rgba(14, 165, 233, 0.1);
-  --sao-disk-fg: #0284c7;
-  --sao-load-bg: rgba(99, 102, 241, 0.1);
-  --sao-load-fg: #4f46e5;
+  --sao-disk-bg: rgba(249, 115, 22, 0.12);
+  --sao-disk-fg: #ea580c;
+  --sao-load-bg: rgba(236, 72, 153, 0.12);
+  --sao-load-fg: #db2777;
 
   --sao-hm-lv1: #cfe6ff;
   --sao-hm-lv2: #7cc0ff;
@@ -122,22 +106,14 @@
   --sao-rt-pending-fg: #e2b24a;
   --sao-rt-pending-bg: rgba(251, 191, 36, 0.1);
 
-  --sao-status-ok: #34d399;
-  --sao-status-ok-bg: rgba(52, 211, 153, 0.14);
-  --sao-status-warn: #fbbf24;
-  --sao-status-warn-bg: rgba(251, 191, 36, 0.14);
-  --sao-status-crit: #f87171;
-  --sao-status-crit-bg: rgba(248, 113, 113, 0.16);
-  --sao-status-neutral-bg: rgba(255, 255, 255, 0.075);
-
-  --sao-cpu-bg: rgba(96, 165, 250, 0.14);
+  --sao-cpu-bg: rgba(96, 165, 250, 0.15);
   --sao-cpu-fg: #60a5fa;
-  --sao-ram-bg: rgba(167, 139, 250, 0.14);
+  --sao-ram-bg: rgba(167, 139, 250, 0.15);
   --sao-ram-fg: #a78bfa;
-  --sao-disk-bg: rgba(56, 189, 248, 0.14);
-  --sao-disk-fg: #38bdf8;
-  --sao-load-bg: rgba(129, 140, 248, 0.14);
-  --sao-load-fg: #818cf8;
+  --sao-disk-bg: rgba(251, 146, 60, 0.15);
+  --sao-disk-fg: #fb923c;
+  --sao-load-bg: rgba(244, 114, 182, 0.15);
+  --sao-load-fg: #f472b6;
 
   --sao-hm-lv1: rgba(59, 130, 246, 0.24);
   --sao-hm-lv2: rgba(59, 130, 246, 0.5);
@@ -167,80 +143,15 @@
   color: #a1a1aa;
 }
 
-:root:not([data-appearance="dark"]) .os-logo {
-  filter: grayscale(1);
-  opacity: 0.62;
-}
-
 .mao-progress-container .mao-node-block.is-online {
-  background: var(--sao-status-ok) !important;
+  background: #10b981 !important;
 }
-.mao-progress-container .mao-node-block.is-offline {
-  background: var(--sao-status-crit) !important;
+:root[data-appearance="dark"] .mao-progress-container .mao-node-block.is-online {
+  background: #22c55e !important;
 }
 
 :root:not([data-appearance="dark"]) .mao-hero-greeting .aurora-text-layer {
   filter: saturate(1.3) contrast(1.2) brightness(0.84);
-}
-
-/* Global typography floor (>= 10px) & normalized scale */
-.home-brand-title,
-.mao-nav-title {
-  overflow: visible !important;
-  text-overflow: clip !important;
-  padding-right: 0 !important;
-  flex: none !important;
-}
-.mao-section-title {
-  font-size: var(--sao-fs-17) !important;
-}
-.server-card-title-link,
-.compact-node-title {
-  font-size: var(--sao-fs-15) !important;
-}
-.multi-ping-name,
-.multi-ping-value {
-  font-size: var(--sao-fs-11) !important;
-}
-.multi-ping-value small,
-.multi-ping-metric-head .multi-ping-value small {
-  font-size: var(--sao-fs-10) !important;
-  color: var(--sao-text-muted) !important;
-  opacity: 1 !important;
-}
-
-@media (pointer: coarse) {
-  .sao-hm-tab {
-    min-height: 32px;
-    padding: 5px 12px !important;
-  }
-  .home-region-chip {
-    min-height: 36px !important;
-  }
-  .home-sort-trigger {
-    min-height: 36px !important;
-  }
-  .server-card-detail-link,
-  .node-traffic-trigger,
-  .compact-node-detail-link,
-  .sao-mob-expand-btn,
-  .sao-route-legend-btn {
-    min-width: 38px;
-    min-height: 38px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-text-layer,
-  .dia-sweep-layer,
-  .sao-hm-cell,
-  .sao-hm-bk-dot,
-  .server-card,
-  .compact-node-card,
-  .sao-tile-fill {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 @media (hover: none) {

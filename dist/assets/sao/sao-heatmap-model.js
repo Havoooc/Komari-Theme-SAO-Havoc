@@ -64,37 +64,7 @@ export function mergeTodayTotal(currentMap, domTodayBytes, now = new Date()) {
   return { map: currentMap, changed: false };
 }
 
-/** Compute dynamic calendar week span [minWeeks, maxWeeks] from active history days. */
-export function computeDynamicWeeks(dailyMap, now = new Date(), { minWeeks = 13, maxWeeks = WEEKS, padWeeks = 4 } = {}) {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const todayDowMon = (today.getDay() + 6) % 7;
-  const curMonday = new Date(today);
-  curMonday.setDate(today.getDate() - todayDowMon);
-
-  let earliestMonday = null;
-  for (const [k, v] of Object.entries(dailyMap || {})) {
-    if (!v || typeof v !== "object") continue;
-    const total = Math.max(Number(v.total) || 0, (Number(v.up) || 0) + (Number(v.down) || 0));
-    if (total <= 0) continue;
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k);
-    if (!m) continue;
-    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    if (d.getTime() > today.getTime()) continue;
-    const dowMon = (d.getDay() + 6) % 7;
-    const mon = new Date(d);
-    mon.setDate(d.getDate() - dowMon);
-    if (!earliestMonday || mon.getTime() < earliestMonday.getTime()) {
-      earliestMonday = mon;
-    }
-  }
-  if (!earliestMonday) return minWeeks;
-  const spanWeeks = Math.max(1, Math.floor((curMonday.getTime() - earliestMonday.getTime()) / (7 * 86400_000)) + 1);
-  return Math.max(minWeeks, Math.min(maxWeeks, spanWeeks + padWeeks));
-}
-
-export function buildCalendarSlots(dailyMap, now = new Date(), weeks = WEEKS) {
-  const weekCount = Math.max(1, Number(weeks) || WEEKS);
-  const totalDays = weekCount * 7;
+export function buildCalendarSlots(dailyMap, now = new Date()) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const todayKey = toLocalDateKey(today);
   const todayDowMon = (today.getDay() + 6) % 7;
@@ -103,10 +73,10 @@ export function buildCalendarSlots(dailyMap, now = new Date(), weeks = WEEKS) {
   endDate.setDate(today.getDate() + (6 - todayDowMon));
 
   const startDate = new Date(endDate);
-  startDate.setDate(endDate.getDate() - (totalDays - 1));
+  startDate.setDate(endDate.getDate() - (DAYS - 1));
 
   const slots = [];
-  for (let i = 0; i < totalDays; i++) {
+  for (let i = 0; i < DAYS; i++) {
     const d = new Date(startDate);
     d.setDate(startDate.getDate() + i);
     const key = toLocalDateKey(d);
@@ -128,7 +98,7 @@ export function buildCalendarSlots(dailyMap, now = new Date(), weeks = WEEKS) {
       total,
     });
   }
-  return { slots, todayKey, weeks: weekCount };
+  return { slots, todayKey };
 }
 
 export function computeHeatmapLevels(values) {
@@ -147,15 +117,12 @@ export function computeHeatmapLevels(values) {
   };
 }
 
-export function buildMonthLabels(slots, weeks = Math.round(slots.length / 7)) {
-  const weekCount = Math.max(1, Number(weeks) || WEEKS);
-  const spans = Array(weekCount).fill("");
+export function buildMonthLabels(slots) {
+  const spans = Array(WEEKS).fill("");
   let lastMonth = -1;
   let lastFilledIdx = -1;
-  for (let w = 0; w < weekCount; w++) {
-    const slot = slots[w * 7];
-    if (!slot) continue;
-    const m = slot.date.getMonth();
+  for (let w = 0; w < WEEKS; w++) {
+    const m = slots[w * 7].date.getMonth();
     if (m !== lastMonth && (w === 0 || w - lastFilledIdx >= 3)) {
       spans[w] = `${m + 1}月`;
       lastMonth = m;

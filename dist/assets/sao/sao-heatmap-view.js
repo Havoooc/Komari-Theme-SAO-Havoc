@@ -1,12 +1,12 @@
-/** DOM view for the hero traffic consumption heatmap and dynamic-week backup track. */
+/** DOM view for the hero traffic consumption heatmap and 38-week Google Drive backup track. */
 
 import { escapeHtml, formatBytes, parseBytesText } from "./sao-format.js";
 import {
+  DAYS,
   WEEKS,
   WEEKDAYS_ZH,
   buildCalendarSlots,
   buildMonthLabels,
-  computeDynamicWeeks,
   computeHeatmapLevels,
   loadTrafficHistory,
   mergeTodayTotal,
@@ -31,14 +31,6 @@ export function createHeatmapView({ document: doc = document, window: win = wind
   let backupData = null;
   let lastDomSyncTs = 0;
   let tipEl = null;
-  let lastIsMobile = (win.innerWidth || 1280) <= 640;
-  let lastSummary = {
-    todayBytes: 0,
-    weekBytes: 0,
-    activeDays: 0,
-    weeks: 13,
-    backup: null,
-  };
 
   function ensureTooltip() {
     if (tipEl && doc.body.contains(tipEl)) return tipEl;
@@ -98,14 +90,9 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     const card = doc.querySelector(".sao-hm-card");
     if (!card) return;
     syncDomTodayOnly();
-    const isMobile = (win.innerWidth || 1280) <= 640;
-    lastIsMobile = isMobile;
-    const dynamicWeeks = computeDynamicWeeks(dailyMap, new Date(), { minWeeks: 13, maxWeeks: WEEKS, padWeeks: 4 });
-    const weeks = isMobile ? 13 : dynamicWeeks;
-    const totalDays = weeks * 7;
-    const { slots, todayKey } = buildCalendarSlots(dailyMap, new Date(), weeks);
+    const { slots, todayKey } = buildCalendarSlots(dailyMap);
 
-    const weeklyTotals = Array.from({ length: weeks }, () => ({ up: 0, down: 0, total: 0, start: "", end: "" }));
+    const weeklyTotals = Array.from({ length: WEEKS }, () => ({ up: 0, down: 0, total: 0, start: "", end: "" }));
     for (const s of slots) {
       const w = weeklyTotals[s.weekIndex];
       if (!w.start) w.start = s.key;
@@ -145,28 +132,18 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       }
     }
 
-    const currentWeekIdx = todaySlot ? todaySlot.weekIndex : weeks - 1;
-    const currentWeekTotal = weeklyTotals[currentWeekIdx]?.total || 0;
-    lastSummary = {
-      todayBytes: todayTotal,
-      weekBytes: currentWeekTotal,
-      activeDays,
-      weeks,
-      backup: backupData,
-    };
-
     if (currentMode === "weekly") {
       const peakWeek = weeklyTotals.reduce((best, w, idx) => (w.total > best.total ? { ...w, idx } : best), { total: -1, idx: 0 });
-      subEl.textContent = `近 ${weeks} 周每周汇总 · 今日已用 ${formatBytes(todayTotal)}`;
+      subEl.textContent = `近 ${WEEKS} 周每周汇总 · 今日已用 ${formatBytes(todayTotal)}`;
       summaryEl.innerHTML =
         peakWeek.total > 0
           ? `峰值周：<strong>${escapeHtml(peakWeek.start.slice(5))} ~ ${escapeHtml(peakWeek.end.slice(5))} · ${escapeHtml(formatBytes(peakWeek.total))}</strong> · 活跃 ${activeDays} 天`
           : `今日实时：<strong>${escapeHtml(formatBytes(todayTotal))}</strong> · 等待更多周数据累积`;
     } else if (currentMode === "cumulative") {
       subEl.textContent = `统计期累计总流量 ${formatBytes(runningTotal)} · 含全站上行与下行`;
-      summaryEl.innerHTML = `近 ${weeks} 周累计：<strong>${escapeHtml(formatBytes(runningTotal))}</strong> · 今日新增 <strong>${escapeHtml(formatBytes(todayTotal))}</strong>`;
+      summaryEl.innerHTML = `近 ${WEEKS} 周累计：<strong>${escapeHtml(formatBytes(runningTotal))}</strong> · 今日新增 <strong>${escapeHtml(formatBytes(todayTotal))}</strong>`;
     } else {
-      subEl.textContent = `近 ${weeks} 周每日总流量 · 今日已用 ${formatBytes(todayTotal)}`;
+      subEl.textContent = `近 ${WEEKS} 周每日总流量 · 今日已用 ${formatBytes(todayTotal)}`;
       summaryEl.innerHTML =
         peakSlot && peakSlot.total > 0
           ? `峰值日：<strong>${escapeHtml(peakSlot.key)} · ${escapeHtml(formatBytes(peakSlot.total))}</strong> · 共活跃 ${activeDays} 天`
@@ -174,21 +151,18 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     }
 
     card.querySelectorAll(".sao-hm-tab").forEach((btn) => {
-      const active = btn.dataset.mode === currentMode;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.classList.toggle("is-active", btn.dataset.mode === currentMode);
     });
 
     const bkHistory = backupData && typeof backupData.history === "object" ? backupData.history : {};
     const bkTrackEl = card.querySelector(".sao-hm-bk-track");
     if (bkTrackEl) {
-      bkTrackEl.style.gridTemplateColumns = `repeat(${weeks}, minmax(0, 1fr))`;
-      if (bkTrackEl.children.length !== weeks) {
+      if (bkTrackEl.children.length !== WEEKS) {
         const frag = doc.createDocumentFragment();
-        for (let w = 0; w < weeks; w++) frag.appendChild(doc.createElement("span"));
+        for (let w = 0; w < WEEKS; w++) frag.appendChild(doc.createElement("span"));
         bkTrackEl.replaceChildren(frag);
       }
-      for (let w = 0; w < weeks; w++) {
+      for (let w = 0; w < WEEKS; w++) {
         const dot = bkTrackEl.children[w];
         const monSlot = slots[w * 7];
         const rec = bkHistory[monSlot.key];
@@ -207,14 +181,14 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     }
 
     const gridEl = card.querySelector(".sao-hm-grid");
-    gridEl.style.gridTemplateColumns = `repeat(${weeks}, minmax(0, 1fr))`;
-    if (gridEl.children.length !== totalDays) {
+    if (gridEl.children.length !== DAYS) {
       const frag = doc.createDocumentFragment();
-      for (let i = 0; i < totalDays; i++) frag.appendChild(doc.createElement("div"));
+      for (let i = 0; i < DAYS; i++) frag.appendChild(doc.createElement("div"));
       gridEl.replaceChildren(frag);
     }
 
-    for (let idx = 0; idx < totalDays; idx++) {
+    const currentWeekIdx = todaySlot ? todaySlot.weekIndex : WEEKS - 1;
+    for (let idx = 0; idx < DAYS; idx++) {
       const s = slots[idx];
       const cell = gridEl.children[idx];
       const lv = s.isFuture ? 0 : getLv(activeValues[idx]);
@@ -253,9 +227,8 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     }
 
     const monthsEl = card.querySelector(".sao-hm-months");
-    monthsEl.style.gridTemplateColumns = `repeat(${weeks}, minmax(0, 1fr))`;
-    const labels = buildMonthLabels(slots, weeks);
-    const sig = `${weeks}|${labels.join("|")}`;
+    const labels = buildMonthLabels(slots);
+    const sig = labels.join("|");
     if (monthsEl.dataset.sig !== sig) {
       monthsEl.dataset.sig = sig;
       monthsEl.innerHTML = labels.map((m) => `<span>${escapeHtml(m)}</span>`).join("");
@@ -293,9 +266,9 @@ export function createHeatmapView({ document: doc = document, window: win = wind
           </div>
         </div>
         <div class="sao-hm-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" class="sao-hm-tab is-active" data-mode="daily">每天</button>
-          <button type="button" role="tab" aria-selected="false" class="sao-hm-tab" data-mode="weekly">每周</button>
-          <button type="button" role="tab" aria-selected="false" class="sao-hm-tab" data-mode="cumulative">累计总量</button>
+          <button type="button" class="sao-hm-tab is-active" data-mode="daily">每天</button>
+          <button type="button" class="sao-hm-tab" data-mode="weekly">每周</button>
+          <button type="button" class="sao-hm-tab" data-mode="cumulative">累计总量</button>
         </div>
       </div>
       <div class="sao-hm-body"><div class="sao-hm-scroll"><div class="sao-hm-bk-track"></div><div class="sao-hm-grid"></div><div class="sao-hm-months"></div></div></div>
@@ -326,11 +299,6 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     scroller.addEventListener("scroll", updateMasks, { passive: true });
     if (typeof win.ResizeObserver === "function") {
       new win.ResizeObserver(() => {
-        const nextIsMobile = (win.innerWidth || 1280) <= 640;
-        if (nextIsMobile !== lastIsMobile) {
-          render();
-          return;
-        }
         const maxScroll = scroller.scrollWidth - scroller.clientWidth;
         if (maxScroll > 2 && !scroller.dataset.userScrolled) {
           scroller.scrollLeft = maxScroll;
@@ -378,5 +346,5 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     }
   }
 
-  return { render, mountIfNeeded, applyRemoteState, getSummary: () => lastSummary };
+  return { render, mountIfNeeded, applyRemoteState };
 }
