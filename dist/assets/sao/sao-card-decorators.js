@@ -464,7 +464,7 @@ function decorateOfflineCards(root) {
       const banner = document.createElement("div");
       banner.className = "sao-offline-banner";
       banner.innerHTML =
-        `<span class="sao-off-msg"><i aria-hidden="true"></i>节点已离线 · 停止实时上报</span>` +
+        `<span class="sao-off-msg"><i aria-hidden="true"></i>节点已离线 · 暂停展示旧数据</span>` +
         `<button type="button" class="sao-off-snap-btn">${showSnap ? "收起快照 ▴" : "查看快照 ▾"}</button>`;
       header.after(banner);
     } else if (existingBanner) {
@@ -648,6 +648,14 @@ function decoratePingAndRoutes(root, routeData) {
 
       if (lHead) {
         lHead.classList.add("has-sao-route");
+        const nameEl = lHead.querySelector(".multi-ping-name");
+        if (nameEl && !nameEl.querySelector(".sao-meta-override")) {
+          const ov = document.createElement("span");
+          ov.className = "sao-meta-override";
+          ov.textContent = label;
+          nameEl.classList.add("has-sao-override");
+          nameEl.appendChild(ov);
+        }
         upsertCarrierTag(lHead, carrier);
         upsertChip(lHead, "forward", "↗", carrier, label, node.forward);
       }
@@ -711,7 +719,7 @@ function decorateMobileSummaries(root) {
     const upU = card.querySelector(".sao-net-up-u")?.textContent || "";
     const dnV = card.querySelector(".sao-net-dn-v")?.textContent || "0";
     const dnU = card.querySelector(".sao-net-dn-u")?.textContent || "";
-    const qPct = card.querySelector(".sao-mob-quota-pct")?.textContent?.trim() || "";
+    const qPct = (card.querySelector(".sao-mob-quota-pct")?.textContent || "").replace(/^[\s·]+/, "").trim();
     const expText = card.querySelector(".sao-mob-exp-pill")?.textContent || "";
     const expLv = card.querySelector(".sao-mob-exp-pill")?.dataset.saoExpLevel || "ok";
 
@@ -720,13 +728,14 @@ function decorateMobileSummaries(root) {
       const vNode = row.querySelector("strong.multi-ping-value");
       const ms = parseFloat((vNode?.textContent || "").replace(/[^0-9.]/g, ""));
       const lv = vNode?.dataset.saoPingLevel || "ok";
-      const name = (row.querySelector(".multi-ping-name")?.textContent || "").replace("浙江", "");
+      const name = row.querySelector(".multi-ping-name")?.textContent || "";
+      const shortCarrier = name.includes("电信") ? "电信" : name.includes("联通") ? "联通" : name.includes("移动") ? "移动" : name;
       if (Number.isFinite(ms) && (!worstPing || (lv !== "ok" && worstPing.lv === "ok") || ms > worstPing.ms)) {
-        worstPing = { ms: Math.round(ms), lv, name };
+        worstPing = { ms: Math.round(ms), lv, name: shortCarrier };
       }
     }
 
-    const pingBadge = worstPing ? `${worstPing.name}${worstPing.ms}ms` : "";
+    const pingBadge = worstPing ? `${worstPing.name} ${worstPing.ms}ms` : "";
     const pingLv = worstPing ? worstPing.lv : "ok";
     const sig = `${mData.map((x) => `${x.k}${x.num}${x.lv}`).join("|")}|${upV}${upU}|${dnV}${dnU}|${qPct}|${expText}${expLv}|${pingBadge}${pingLv}`;
     if (summary.dataset.sig === sig) continue;
@@ -740,8 +749,8 @@ function decorateMobileSummaries(root) {
 
     summary.innerHTML =
       `<div class="sao-ms-row">` +
-        `<div class="sao-ms-metrics">${metricSpans}${qPct ? `<span class="sao-ms-pill is-ok tabular">流${escapeHtml(qPct)}</span>` : ""}</div>` +
-        `<span class="sao-ms-chevron" aria-hidden="true">展开 ▾</span>` +
+        `<div class="sao-ms-metrics">${metricSpans}${qPct ? `<span class="sao-ms-pill is-ok tabular">流量 ${escapeHtml(qPct)}</span>` : ""}</div>` +
+        `<span class="sao-ms-chevron" aria-hidden="true">详情</span>` +
       `</div>` +
       `<div class="sao-ms-row">` +
         `<span class="sao-ms-net tabular"><em class="is-up">↑${escapeHtml(upV + upU)}</em><em class="is-dn">↓${escapeHtml(dnV + dnU)}</em></span>` +

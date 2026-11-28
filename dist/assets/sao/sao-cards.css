@@ -19,34 +19,50 @@
 @media (min-width: 1180px) {
   .grid:has(> .min-w-0 > .server-card) {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: start !important;
+    align-items: stretch !important;
   }
 }
 @media (min-width: 640px) and (max-width: 1179px) {
   .grid:has(> .min-w-0 > .server-card) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: start !important;
+    align-items: stretch !important;
   }
 }
 
-/* #16 Inline V4/V6 Stack Badges Beside Card Title */
+/* #16 Inline V4/V6 Stack Badges Beside Card Title (Force Horizontal Left Alignment) */
 .server-card-title-block {
   display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: flex-start !important;
   gap: 4px 8px !important;
+  text-align: left !important;
+}
+.server-card-title-row {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  max-width: 100%;
+  justify-content: flex-start !important;
+}
+.server-card-title-link {
+  flex: 0 1 auto !important;
 }
 .server-card-subtitle-row {
   margin-top: 0 !important;
   flex: none !important;
 }
 
-/* #6 Ping Columns Header + Neutral Carrier Tag + Clean Spacing */
+/* #6 Ping Columns Header + Exact 1.38fr / 0.88fr Alignment */
+.multi-ping-columns {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr) !important;
+  gap: 10px !important;
+}
 .multi-ping-buckets { display: none !important; }
 .multi-ping-metric-row { gap: 0 !important; }
 .sao-ping-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
   gap: 10px;
   font-size: var(--sao-fs-10);
   font-weight: 620;
@@ -153,12 +169,24 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
   white-space: nowrap !important;
 }
 .server-card-meta-label.has-sao-override > span:not(.sao-meta-override),
-.compact-node-traffic-label.has-sao-override > span:not(.sao-meta-override),
+.compact-node-traffic-label.has-sao-override > span:not(.sao-meta-override) {
+  display: none !important;
+}
 .compact-node-traffic-uptime.has-sao-override {
   font-size: 0 !important;
+  color: transparent !important;
 }
 .compact-node-traffic-label.has-sao-override > .sao-meta-override { font-size: var(--sao-fs-11); }
-.compact-node-traffic-uptime.has-sao-override > .sao-meta-override { font-size: var(--sao-fs-10); color: var(--sao-text-muted); }
+.compact-node-traffic-uptime.has-sao-override > .sao-meta-override { font-size: var(--sao-fs-10); color: var(--sao-text-muted) !important; }
+
+.multi-ping-name.has-sao-override > .sao-meta-override { display: none; }
+@container sao-card (max-width: 455px) {
+  .multi-ping-name.has-sao-override { font-size: 0 !important; }
+  .multi-ping-name.has-sao-override > .sao-meta-override {
+    display: inline;
+    font-size: var(--sao-fs-11) !important;
+  }
+}
 
 .server-card-footer .server-card-meta-label {
   font-size: var(--sao-fs-11) !important;
@@ -186,9 +214,9 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
 .dstatus-price-chip.has-sao-price {
   display: inline-flex !important;
   align-items: baseline !important;
-  gap: 4px !important;
+  gap: 5px !important;
   font-size: 0 !important;
-  padding: 2.5px 8px !important;
+  padding: 3px 9px !important;
   border-radius: 999px !important;
   background: var(--sao-surface-pill) !important;
   border: 1px solid var(--sao-border-subtle) !important;
@@ -196,10 +224,10 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
   white-space: nowrap !important;
 }
 .dstatus-price-chip.has-sao-price > svg { display: none !important; }
-.sao-price-text { font-size: var(--sao-fs-11); font-weight: 650; color: var(--sao-text-sub); }
-.sao-price-norm { font-size: var(--sao-fs-10); font-weight: 550; color: var(--sao-text-muted); }
+.dstatus-price-chip.has-sao-price .sao-price-text { font-size: var(--sao-fs-11) !important; font-weight: 650; color: var(--sao-text-sub); }
+.dstatus-price-chip.has-sao-price .sao-price-norm { font-size: var(--sao-fs-10) !important; font-weight: 550; color: var(--sao-text-muted); }
 
-/* #7 & #16 Hardware Health Micro-Tiles (4-in-1 wide cards via container query, 2x2 narrow) */
+/* #7 & #16 Hardware Health Micro-Tiles (4-in-1 wide cards >=410px, 2x2 narrow) */
 .server-metric-grid:has(> .metric-item.has-sao-tile),
 .compact-node-vitals:has(> .compact-node-gauge.has-sao-tile) {
   display: grid !important;
@@ -207,7 +235,7 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
   gap: 7px !important;
 }
 
-@container sao-card (min-width: 385px) {
+@container sao-card (min-width: 410px) {
   .server-metric-grid:has(> .metric-item.has-sao-tile) {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 6px !important;
@@ -216,6 +244,8 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
     padding: 7px 8px !important;
   }
   .sao-tile-val { font-size: var(--sao-fs-13) !important; }
+  .sao-tile-sub-k { display: none; }
+  .sao-tile-sub-v { width: 100%; }
 }
 
 .server-metric-grid .metric-item.has-sao-tile,
@@ -359,19 +389,37 @@ strong.multi-ping-value[data-sao-ping-level="crit"] { color: var(--sao-status-cr
 }
 .sao-offline-badge > i { width: 5px; height: 5px; border-radius: 999px; background: currentColor; flex: none; }
 
+.server-card.is-offline .server-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 .sao-offline-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px;
+  padding: 8px 11px;
   border-radius: 9px;
   background: var(--sao-status-crit-bg);
   border: 1px solid rgba(239, 68, 68, 0.28);
   color: var(--sao-status-crit);
   font-size: var(--sao-fs-12);
   font-weight: 650;
+}
+.server-card.is-offline:not([data-sao-show-snap="1"]) .sao-offline-banner {
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 22px 14px;
+  margin: 4px 0;
+}
+.server-card.is-offline:not([data-sao-show-snap="1"]) .server-card-footer {
+  margin-top: auto;
 }
 .sao-off-msg { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .sao-off-msg > i { width: 6px; height: 6px; border-radius: 999px; background: currentColor; flex: none; }

@@ -149,12 +149,15 @@
 
 .sao-kpi-rates {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 2px 7px;
   font-size: var(--sao-fs-13);
+  white-space: normal;
+  overflow: visible;
 }
-.sao-kpi-rates .is-up { color: var(--sao-console-up-rate); }
-.sao-kpi-rates .is-dn { color: var(--sao-console-dn-rate); }
+.sao-kpi-rates .is-up { color: var(--sao-console-up-rate); white-space: nowrap; }
+.sao-kpi-rates .is-dn { color: var(--sao-console-dn-rate); white-space: nowrap; }
 
 .sao-kpi-sub {
   font-size: var(--sao-fs-11);
@@ -182,6 +185,9 @@
 }
 .sao-kpi-jump:hover { text-decoration: underline; }
 
+@media (max-width: 1520px) {
+  .sao-kpi-rates { font-size: var(--sao-fs-12); }
+}
 @media (max-width: 1279px) and (min-width: 641px) {
   .sao-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -189,13 +195,16 @@
   .sao-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sao-kpi-card { padding: 9px 11px; border-radius: 11px; }
   .sao-kpi-val { font-size: var(--sao-fs-15); }
+  .sao-kpi-val.sao-kpi-rates { font-size: var(--sao-fs-11); gap: 1px 6px; }
 }
 
 /* #13 Compact Cluster Toolbar & Flattened Container Nesting */
 .mao-cluster-card {
   display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: space-between !important;
   gap: 12px 14px !important;
 }
 .mao-cluster-card > .mao-section-header {
@@ -208,20 +217,22 @@
 .mao-cluster-card .mao-section-title-wrap {
   order: 1;
   margin: 0 !important;
-  flex: 0 1 auto;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  text-align: left !important;
 }
 .mao-cluster-card > .home-region-bar {
   order: 2;
   margin: 0 0 0 auto !important;
   padding: 0 !important;
-  flex: 0 1 auto;
+  flex: 0 1 auto !important;
   width: auto !important;
 }
 .mao-cluster-card .mao-section-top-row {
   order: 3;
   width: auto !important;
   margin: 0 !important;
-  flex: none;
+  flex: none !important;
 }
 .mao-cluster-card .mao-section-header-actions {
   display: inline-flex;
@@ -315,6 +326,18 @@
 .sao-rl-badges .is-std { color: #cbd5e1; background: rgba(255, 255, 255, 0.09); }
 
 /* #8 Lower Trends & Heatmap Section */
+.mao-hero-main {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.mao-hero-side {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.mao-hero-side .mao-progress-container {
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+}
 .mao-hero-main .mao-hero-header {
   display: none !important;
 }
@@ -334,7 +357,7 @@
 @media (min-width: 1024px) and (max-width: 1599px) {
   .mao-dashboard-hero {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important;
     align-items: stretch !important;
     gap: 14px !important;
   }
@@ -345,6 +368,15 @@
   .mao-hero-side .mao-realtime-chart-canvas-wrap {
     height: 92px !important;
     min-height: 92px !important;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1219px) {
+  .mao-hero-side .mao-realtime-charts-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .mao-hero-side .mao-realtime-chart-canvas-wrap {
+    height: 68px !important;
+    min-height: 68px !important;
   }
 }
 

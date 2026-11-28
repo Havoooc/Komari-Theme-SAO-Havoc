@@ -122,19 +122,19 @@ function summarizeBackup(backupData) {
   if (lastRec?.status === "failed" || backupData.backed_up_this_week === false) {
     return {
       label: "备份异常",
-      sub: lastKey ? `最近失败 ${lastKey}` : "本周未完成同步",
+      sub: lastKey ? `失败 ${lastKey.slice(5)}` : "本周未同步",
       level: "crit",
     };
   }
   const streak = Number(backupData.streak_weeks) || 0;
   if (streak > 0 || lastRec?.status === "ok" || backupData.backed_up_this_week) {
     return {
-      label: streak > 0 ? `正常 · 连续 ${streak} 周` : "本周已备份",
-      sub: lastKey ? `最近同步 ${lastKey}` : "Google Drive 同步正常",
+      label: streak > 0 ? `连续 ${streak} 周` : "本周已备份",
+      sub: lastKey ? `最近 ${lastKey.slice(5)}` : "GDrive 正常",
       level: "ok",
     };
   }
-  return { label: "待同步", sub: "等待周期备份执行", level: "neutral" };
+  return { label: "待同步", sub: "等待周期备份", level: "neutral" };
 }
 
 export function createDashboardView({ document: doc = document } = {}) {
@@ -241,7 +241,7 @@ export function createDashboardView({ document: doc = document } = {}) {
       .join("");
     const statusLevel = snap.offlineNodes.length > 0 ? "crit" : "ok";
     const offlineAction = snap.offlineNodes.length > 0
-      ? `<button type="button" class="sao-kpi-jump" data-sao-jump-offline="1" title="定位到 ${escapeHtml(offNames)}">${escapeHtml(snap.offlineNodes[0].title)} 离线 · 定位</button>`
+      ? `<button type="button" class="sao-kpi-jump" data-sao-jump-offline="1" title="定位到 ${escapeHtml(offNames)}">定位 ${escapeHtml(shortNodeName(snap.offlineNodes[0].title))} ▾</button>`
       : `<span class="sao-kpi-sub">全部节点正常在线</span>`;
 
     strip.innerHTML =
