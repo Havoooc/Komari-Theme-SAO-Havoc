@@ -64,24 +64,24 @@
 }
 
 :root[data-appearance="dark"] {
-  --progress-bg: #35353c !important;
+  --progress-bg: rgba(255, 255, 255, 0.2) !important;
 
   --sao-text-strong: #f8fafc;
   --sao-text-sub: #d4d4d8;
   --sao-text-muted: #a1a1aa;
 
-  --sao-surface-tile: rgba(255, 255, 255, 0.048);
-  --sao-surface-card: #1c1c1f;
+  --sao-surface-tile: rgba(255, 255, 255, 0.068);
+  --sao-surface-card: #1f1f24;
   --sao-surface-pill: rgba(255, 255, 255, 0.055);
   --sao-surface-tabs: rgba(255, 255, 255, 0.06);
   --sao-surface-tab-active: #27272a;
 
-  --sao-border-subtle: rgba(255, 255, 255, 0.085);
-  --sao-border-card: rgba(255, 255, 255, 0.11);
+  --sao-border-subtle: rgba(255, 255, 255, 0.11);
+  --sao-border-card: rgba(255, 255, 255, 0.15);
   --sao-border-tabs: rgba(255, 255, 255, 0.1);
   --sao-border-console: rgba(255, 255, 255, 0.095);
-  --sao-track-bg: rgba(255, 255, 255, 0.14);
-  --sao-cell-empty: rgba(255, 255, 255, 0.09);
+  --sao-track-bg: rgba(255, 255, 255, 0.2);
+  --sao-cell-empty: rgba(255, 255, 255, 0.11);
   --sao-dot-empty: rgba(255, 255, 255, 0.14);
 
   --sao-console-bg: linear-gradient(
@@ -128,16 +128,19 @@
 :root[data-appearance="dark"] .server-card:hover,
 :root[data-appearance="dark"] .compact-node-card:hover,
 :root[data-appearance="dark"] .mini-node-card:hover {
-  background: #222226 !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
-  --progress-bg: #3f3f46 !important;
+  background: #26262c !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  --progress-bg: rgba(255, 255, 255, 0.26) !important;
 }
 
 :root[data-appearance="dark"] .os-logo {
-  filter: brightness(1.45) contrast(1.08);
-  background: rgba(255, 255, 255, 0.08);
-  padding: 2px;
-  border-radius: 6px;
+  filter: brightness(1.85) saturate(1.25) contrast(1.08) drop-shadow(0 0 1px rgba(255, 255, 255, 0.32));
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+:root[data-appearance="dark"] .server-card-detail-link {
+  color: #a1a1aa;
 }
 
 .mao-progress-container .mao-node-block.is-online {
@@ -148,7 +151,7 @@
 }
 
 :root:not([data-appearance="dark"]) .mao-hero-greeting .aurora-text-layer {
-  filter: saturate(1.25) contrast(1.15) brightness(0.92);
+  filter: saturate(1.3) contrast(1.2) brightness(0.84);
 }
 
 @media (hover: none) {

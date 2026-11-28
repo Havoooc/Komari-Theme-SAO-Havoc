@@ -243,13 +243,32 @@
   flex: none;
 }
 
+:root[data-appearance="dark"] .server-card:not(.is-offline),
+:root[data-appearance="dark"] .compact-node-card:not(.is-offline),
+:root[data-appearance="dark"] .mini-node-card:not(.is-offline) {
+  background: var(--sao-surface-card) !important;
+  border-color: var(--sao-border-card) !important;
+}
+
 .server-card.is-offline,
 .compact-node-card.is-offline {
-  border-color: rgba(239, 68, 68, 0.22) !important;
+  filter: none !important;
+  opacity: 1 !important;
+  background: #fafafa !important;
+  border: 1.5px dashed rgba(239, 68, 68, 0.42) !important;
 }
 :root[data-appearance="dark"] .server-card.is-offline,
 :root[data-appearance="dark"] .compact-node-card.is-offline {
-  border-color: rgba(248, 113, 113, 0.24) !important;
+  background: #161619 !important;
+  border: 1.5px dashed rgba(248, 113, 113, 0.48) !important;
+}
+.server-card.is-offline:hover,
+.compact-node-card.is-offline:hover {
+  border-color: rgba(239, 68, 68, 0.62) !important;
+}
+:root[data-appearance="dark"] .server-card.is-offline:hover,
+:root[data-appearance="dark"] .compact-node-card.is-offline:hover {
+  border-color: rgba(248, 113, 113, 0.68) !important;
 }
 
 /* Mobile Compact Header Billing Pills */
@@ -292,13 +311,15 @@
 }
 .sao-mob-price-pill .sao-cur-flag { width: 12px; height: 8.5px; }
 
-.server-card.is-offline .sao-tile-cell,
-.compact-node-card.is-offline .sao-tile-cell,
-.server-card.is-offline .sao-net-console,
-.compact-node-card.is-offline .sao-net-console,
-.compact-node-card.is-offline .sao-mob-head-bill,
-.server-card.is-offline .dstatus-price-chip.has-sao-flag {
-  opacity: 0.8;
+.server-card.is-offline .server-card-title-row,
+.server-card.is-offline .server-card-subtitle-row > :not(.sao-offline-badge),
+.server-card.is-offline .server-card-actions,
+.server-card.is-offline .server-card-content > :not(.server-card-header),
+.compact-node-card.is-offline .compact-node-header,
+.compact-node-card.is-offline .compact-node-chip-row > :not(.sao-offline-badge),
+.compact-node-card.is-offline > :not(.compact-node-header):not(.compact-node-chip-row) {
+  filter: grayscale(0.92);
+  opacity: 0.72;
 }
 
 @media (max-width: 440px) {
