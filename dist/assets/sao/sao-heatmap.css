@@ -120,7 +120,12 @@
   width: 100%;
 }
 
-.mao-hero-side .mao-progress-container { height: 100%; display: flex; flex-direction: column; }
+.mao-hero-side .mao-progress-container { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.mao-hero-side .mao-network-section { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.mao-hero-side .mao-progress-section-header { align-items: center !important; }
+.mao-hero-side .mao-progress-tag-box { gap: 1px; line-height: 1.2; }
+.mao-network-section .mao-realtime-charts-grid { flex: 1; align-items: stretch; }
+.mao-network-section .mao-realtime-chart-head { margin-bottom: 6px !important; }
 
 @media (min-width: 640px) {
   .mao-network-section .mao-realtime-charts-grid {
@@ -188,6 +193,8 @@
   z-index: 9999;
   pointer-events: none;
   background: var(--sao-surface-tip);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #f8fafc;
   padding: 6px 10px;
   border-radius: 8px;
@@ -223,15 +230,15 @@
   .sao-hm-bk-dot.is-ok { box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.2); }
   .sao-hm-bk-dot.is-fail { box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.22); }
   .sao-hm-body.can-scroll-left .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 100%);
   }
   .sao-hm-body.can-scroll-right .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
   }
   .sao-hm-body.can-scroll-left.can-scroll-right .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 calc(100% - 26px), transparent 100%);
   }
 }

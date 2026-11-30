@@ -49,11 +49,14 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     tip.classList.add("is-show");
     const rect = target.getBoundingClientRect();
     const tipRect = tip.getBoundingClientRect();
+    const preferBelow = target.classList.contains("sao-hm-bk-dot");
     let left = rect.left + rect.width / 2 - tipRect.width / 2;
-    let top = rect.top - tipRect.height - 8;
+    let top = preferBelow ? rect.bottom + 8 : rect.top - tipRect.height - 8;
     if (left < 8) left = 8;
     if (left + tipRect.width > win.innerWidth - 8) left = Math.max(8, win.innerWidth - tipRect.width - 8);
-    if (top < 8) top = rect.bottom + 8;
+    if (!preferBelow && top < 8) top = rect.bottom + 8;
+    if (preferBelow && top + tipRect.height > win.innerHeight - 8) top = rect.top - tipRect.height - 8;
+    if (top < 8) top = 8;
     if (top + tipRect.height > win.innerHeight - 8) top = Math.max(8, win.innerHeight - tipRect.height - 8);
     tip.style.left = `${Math.round(left)}px`;
     tip.style.top = `${Math.round(top)}px`;
@@ -140,7 +143,7 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       subEl.textContent = `近 ${WEEKS} 周每周汇总 · 今日已用 ${formatBytes(todayTotal)}`;
       summaryEl.innerHTML =
         peakWeek.total > 0
-          ? `峰值周：<strong>${escapeHtml(peakWeek.start.slice(5))} ~ ${escapeHtml(peakWeek.end.slice(5))} · ${escapeHtml(formatBytes(peakWeek.total))}</strong> · 活跃 ${activeDays} 天`
+          ? `峰值周：<strong>${escapeHtml(peakWeek.start.slice(5))} ~ ${escapeHtml(peakWeek.end.slice(5))} · ${escapeHtml(formatBytes(peakWeek.total))}</strong> · 共活跃 ${activeDays} 天`
           : `今日实时：<strong>${escapeHtml(formatBytes(todayTotal))}</strong> · 等待更多周数据累积`;
     } else if (currentMode === "cumulative") {
       subEl.textContent = `统计期累计总流量 ${formatBytes(runningTotal)} · 含全站上行与下行`;

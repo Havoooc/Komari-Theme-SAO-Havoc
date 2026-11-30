@@ -235,20 +235,23 @@ function decorateOfflineCards(root) {
       continue;
     }
     const targetRow = card.classList.contains("server-card")
-      ? card.querySelector(".server-card-subtitle-row, .server-card-title-row")
-      : card.querySelector(".compact-node-chip-row, .compact-node-title-row");
+      ? card.querySelector(".server-card-subtitle-row") || card.querySelector(".server-card-title-row")
+      : card.querySelector(".compact-node-chip-row") || card.querySelector(".compact-node-title-row");
     if (!targetRow) continue;
+    const badge = existing || document.createElement("span");
     if (!existing) {
-      const badge = document.createElement("span");
       badge.className = "sao-offline-badge";
       badge.innerHTML = '<i aria-hidden="true"></i><span>离线</span>';
-      if (card.classList.contains("compact-node-card")) {
-        const bill = targetRow.querySelector(".sao-mob-head-bill");
-        if (bill) targetRow.insertBefore(badge, bill);
-        else targetRow.appendChild(badge);
-      } else {
+    }
+    if (card.classList.contains("compact-node-card")) {
+      const bill = targetRow.querySelector(":scope > .sao-mob-head-bill");
+      if (bill) {
+        if (badge.nextElementSibling !== bill) targetRow.insertBefore(badge, bill);
+      } else if (badge.parentElement !== targetRow) {
         targetRow.appendChild(badge);
       }
+    } else if (badge.parentElement !== targetRow) {
+      targetRow.appendChild(badge);
     }
   }
 }
@@ -311,7 +314,8 @@ function decorateTrafficAndCompact(root) {
     if (!chipRow || !billTile) continue;
     const bRows = billTile.querySelectorAll(".compact-node-info-row");
     const expVal = (bRows[0]?.querySelector(".compact-node-info-row-value")?.textContent || "").trim();
-    const priceVal = (bRows[1]?.querySelector(".compact-node-info-row-value")?.textContent || "").trim();
+    const rawPriceVal = (bRows[1]?.querySelector(".compact-node-info-row-value")?.textContent || "").trim();
+    const priceVal = rawPriceVal.replace(/^([€£¥￥]|(?:C|US|HK)\$|\$)(\d+\.\d)(?=\/|$)/, "$1$20");
     const flagCode = detectCurrencyFlag(priceVal);
     chipRow.classList.add("has-sao-head-bill");
     let billWrap = chipRow.querySelector(":scope > .sao-mob-head-bill");
