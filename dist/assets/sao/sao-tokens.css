@@ -4,6 +4,7 @@
   --sao-text-strong: #0f172a;
   --sao-text-sub: #475569;
   --sao-text-muted: #64748b;
+  --sao-text-caption: #526075;
 
   --sao-surface-tile: #f8fafc;
   --sao-surface-card: rgba(255, 255, 255, 0.78);
@@ -15,7 +16,9 @@
   --sao-border-subtle: rgba(15, 23, 42, 0.065);
   --sao-border-card: rgba(255, 255, 255, 0.9);
   --sao-border-tabs: rgba(0, 0, 0, 0.07);
+  --sao-border-tab-active: rgba(15, 23, 42, 0.08);
   --sao-border-console: #e2e8f0;
+  --sao-divider-console: #e2e8f0;
   --sao-track-bg: rgba(15, 23, 42, 0.075);
   --sao-cell-empty: rgba(15, 23, 42, 0.055);
   --sao-dot-empty: rgba(15, 23, 42, 0.09);
@@ -33,13 +36,13 @@
   --sao-console-dn-badge-fg: #059669;
   --sao-console-dn-rate: #047857;
 
-  --sao-rt-excellent-fg: #1f8a5b;
+  --sao-rt-excellent-fg: #15734b;
   --sao-rt-excellent-bg: rgba(16, 185, 129, 0.08);
-  --sao-rt-good-fg: #4f7de8;
+  --sao-rt-good-fg: #2f5fd0;
   --sao-rt-good-bg: rgba(59, 130, 246, 0.075);
-  --sao-rt-standard-fg: #64748b;
+  --sao-rt-standard-fg: #526075;
   --sao-rt-standard-bg: rgba(15, 23, 42, 0.042);
-  --sao-rt-pending-fg: #b87814;
+  --sao-rt-pending-fg: #9a6108;
   --sao-rt-pending-bg: rgba(245, 158, 11, 0.08);
 
   --sao-cpu-bg: rgba(59, 130, 246, 0.12);
@@ -61,6 +64,12 @@
   --sao-bk-ok: #10b981;
   --sao-bk-fail: #ef4444;
   --sao-flag-ring: rgba(0, 0, 0, 0.16);
+  --sao-focus-ring: #2563eb;
+  --sao-region-all-active-bg: color-mix(in srgb, #2563eb 11%, #ffffff);
+  --sao-region-all-active-fg: #1d4ed8;
+  --sao-region-all-active-border: rgba(37, 99, 235, 0.45);
+  --sao-region-all-active-shadow: 0 0 10px -2px rgba(37, 99, 235, 0.24);
+  --sao-mob-price-fg: #047857;
 }
 
 :root[data-appearance="dark"] {
@@ -69,17 +78,20 @@
   --sao-text-strong: #f8fafc;
   --sao-text-sub: #d4d4d8;
   --sao-text-muted: #a1a1aa;
+  --sao-text-caption: #a1a1aa;
 
   --sao-surface-tile: rgba(255, 255, 255, 0.068);
   --sao-surface-card: #1f1f24;
   --sao-surface-pill: rgba(255, 255, 255, 0.055);
-  --sao-surface-tabs: rgba(255, 255, 255, 0.06);
-  --sao-surface-tab-active: #27272a;
+  --sao-surface-tabs: rgba(0, 0, 0, 0.28);
+  --sao-surface-tab-active: #383842;
 
   --sao-border-subtle: rgba(255, 255, 255, 0.11);
   --sao-border-card: rgba(255, 255, 255, 0.15);
   --sao-border-tabs: rgba(255, 255, 255, 0.1);
+  --sao-border-tab-active: rgba(255, 255, 255, 0.14);
   --sao-border-console: rgba(255, 255, 255, 0.095);
+  --sao-divider-console: rgba(255, 255, 255, 0.14);
   --sao-track-bg: rgba(255, 255, 255, 0.2);
   --sao-cell-empty: rgba(255, 255, 255, 0.11);
   --sao-dot-empty: rgba(255, 255, 255, 0.14);
@@ -99,7 +111,7 @@
 
   --sao-rt-excellent-fg: #52c997;
   --sao-rt-excellent-bg: rgba(52, 211, 153, 0.11);
-  --sao-rt-good-fg: #7ca7f8;
+  --sao-rt-good-fg: #8cb4ff;
   --sao-rt-good-bg: rgba(96, 165, 250, 0.11);
   --sao-rt-standard-fg: #94a3b8;
   --sao-rt-standard-bg: rgba(255, 255, 255, 0.055);
@@ -123,24 +135,35 @@
   --sao-accent-blue: #60a5fa;
   --sao-accent-green: #34d399;
   --sao-flag-ring: rgba(255, 255, 255, 0.22);
+  --sao-focus-ring: #60a5fa;
+  --sao-region-all-active-bg: rgba(96, 165, 250, 0.22);
+  --sao-region-all-active-fg: #93c5fd;
+  --sao-region-all-active-border: rgba(96, 165, 250, 0.55);
+  --sao-region-all-active-shadow: 0 0 12px -2px rgba(96, 165, 250, 0.34);
+  --sao-mob-price-fg: #34d399;
 }
 
-:root[data-appearance="dark"] .server-card:hover,
-:root[data-appearance="dark"] .compact-node-card:hover,
-:root[data-appearance="dark"] .mini-node-card:hover {
+:root[data-appearance="dark"] .server-card:not(.is-offline):hover,
+:root[data-appearance="dark"] .compact-node-card:not(.is-offline):hover,
+:root[data-appearance="dark"] .mini-node-card:not(.is-offline):hover {
   background: #26262c !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
   --progress-bg: #464650 !important;
 }
 
 :root[data-appearance="dark"] .os-logo {
-  filter: brightness(1.85) saturate(1.25) contrast(1.08) drop-shadow(0 0 1px rgba(255, 255, 255, 0.32));
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  filter: brightness(1.65) saturate(1.3) contrast(1.06) drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.28));
 }
 :root[data-appearance="dark"] .server-card-detail-link {
   color: #a1a1aa;
+  transition: color 0.16s ease;
+}
+:root[data-appearance="dark"] .server-card-detail-link:hover,
+:root[data-appearance="dark"] .server-card-detail-link:focus-visible {
+  color: #e4e4e7;
+}
+.mao-hero-greeting {
+  column-gap: 1px !important;
 }
 
 .mao-progress-container .mao-node-block.is-online {
@@ -166,18 +189,51 @@
   .mini-node-card:hover {
     transform: none !important;
   }
-  :root:not([data-appearance="dark"]) .server-card:hover,
-  :root:not([data-appearance="dark"]) .compact-node-card:hover,
-  :root:not([data-appearance="dark"]) .mini-node-card:hover {
+  :root:not([data-appearance="dark"]) .server-card:not(.is-offline):hover,
+  :root:not([data-appearance="dark"]) .compact-node-card:not(.is-offline):hover,
+  :root:not([data-appearance="dark"]) .mini-node-card:not(.is-offline):hover {
     background: var(--surface, #ffffff) !important;
     border-color: rgba(24, 24, 27, 0.08) !important;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
   }
-  :root[data-appearance="dark"] .server-card:hover,
-  :root[data-appearance="dark"] .compact-node-card:hover,
-  :root[data-appearance="dark"] .mini-node-card:hover {
-    background: var(--surface, #1c1c1f) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
+  :root[data-appearance="dark"] .server-card:not(.is-offline):hover,
+  :root[data-appearance="dark"] .compact-node-card:not(.is-offline):hover,
+  :root[data-appearance="dark"] .mini-node-card:not(.is-offline):hover {
+    background: var(--sao-surface-card) !important;
+    border-color: var(--sao-border-card) !important;
     box-shadow: none !important;
+    --progress-bg: #3b3b44 !important;
+  }
+  :root[data-appearance="dark"] .server-card.is-offline:hover,
+  :root[data-appearance="dark"] .compact-node-card.is-offline:hover {
+    background: #161619 !important;
+    border-color: rgba(248, 113, 113, 0.48) !important;
+    box-shadow: none !important;
+    --progress-bg: #2e2e36 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sao-tile-fill,
+  .sao-hm-tab,
+  .sao-hm-cell,
+  .sao-hm-bk-dot,
+  .sao-hm-tip,
+  .sao-region-all {
+    transition: none !important;
+  }
+  .sao-hm-cell:not(.is-future):hover,
+  .sao-hm-bk-dot.is-ok:hover,
+  .sao-hm-bk-dot.is-fail:hover,
+  .sao-region-all:hover {
+    transform: none !important;
+  }
+  .mao-hero-greeting .dia-sweep-layer {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .mao-hero-greeting .aurora-text-layer {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }

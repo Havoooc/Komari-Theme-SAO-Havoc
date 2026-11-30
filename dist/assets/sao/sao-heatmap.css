@@ -58,24 +58,31 @@
 }
 
 .sao-hm-tab {
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
   font-family: inherit;
   font-size: 11px;
   font-weight: 650;
-  color: var(--sao-text-muted);
-  padding: 3.5px 10px;
+  color: var(--sao-text-sub);
+  min-height: 24px;
+  padding: 4px 10px;
   border-radius: 6.5px;
   transition: all 0.16s ease;
-  line-height: 1.3;
+  line-height: 1.25;
+  touch-action: manipulation;
 }
 .sao-hm-tab:hover { color: var(--sao-text-strong); }
+.sao-hm-tab:focus-visible { outline: 2px solid var(--sao-focus-ring); outline-offset: 1px; }
 .sao-hm-tab.is-active {
   background: var(--sao-surface-tab-active);
+  border-color: var(--sao-border-tab-active);
   color: var(--sao-text-strong);
   font-weight: 740;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+:root[data-appearance="dark"] .sao-hm-tab.is-active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.36);
 }
 
 /* Google Drive Weekly Sync Track */
@@ -91,6 +98,11 @@
 .sao-hm-bk-dot.is-ok { width: 6.5px; height: 6.5px; background: var(--sao-bk-ok); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18); cursor: pointer; }
 .sao-hm-bk-dot.is-fail { width: 6.5px; height: 6.5px; background: var(--sao-bk-fail); box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2); cursor: pointer; }
 .sao-hm-bk-dot.is-ok:hover, .sao-hm-bk-dot.is-fail:hover { transform: scale(1.35); }
+.sao-hm-bk-dot.is-ok:focus-visible, .sao-hm-bk-dot.is-fail:focus-visible {
+  outline: 2px solid var(--sao-focus-ring);
+  outline-offset: 2px;
+  transform: scale(1.35);
+}
 .sao-hm-tip .is-bk-ok { color: #34d399; font-weight: 700; }
 .sao-hm-tip .is-bk-fail { color: #f87171; font-weight: 700; }
 
@@ -206,7 +218,10 @@
   .sao-hm-bk-track { gap: 3px; }
   .sao-hm-months { min-width: 520px; font-size: 10px; }
   .sao-hm-foot { font-size: 10.5px; gap: 6px; }
-  .sao-hm-tab { padding: 3px 8px; font-size: 10.5px; }
+  .sao-hm-tab { min-height: 26px; padding: 4.5px 9px; font-size: 10.5px; }
+  .sao-hm-bk-dot.is-ok, .sao-hm-bk-dot.is-fail { width: 5.5px; height: 5.5px; }
+  .sao-hm-bk-dot.is-ok { box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.2); }
+  .sao-hm-bk-dot.is-fail { box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.22); }
   .sao-hm-body.can-scroll-left .sao-hm-scroll {
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 100%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 100%);

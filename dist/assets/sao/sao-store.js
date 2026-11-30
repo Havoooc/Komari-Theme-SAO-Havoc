@@ -3,19 +3,33 @@
 const POLL_INTERVAL_MS = 180_000;
 const MIN_REFRESH_GAP_MS = 60_000;
 
+const INTERNAL_SELECTORS = [
+  ".sao-tile-cell",
+  ".sao-net-console",
+  ".sao-mob-head-bill",
+  ".sao-mob-remain",
+  ".sao-region-all",
+  ".sao-hm-card",
+  ".sao-hm-tip",
+  ".sao-rt-chip",
+  ".sao-rt-carrier-dot",
+  ".sao-cur-flag",
+  ".sao-offline-badge",
+];
+
+function matchesInternal(el) {
+  return INTERNAL_SELECTORS.some((sel) => Boolean(el?.matches?.(sel) || el?.closest?.(sel)));
+}
+
 export function isInternalMutation(mutations) {
   return mutations.every((m) => {
     const el = m.target?.nodeType === 1 ? m.target : m.target?.parentElement;
-    return Boolean(
-      el &&
-        (el.closest(".sao-tile-cell") ||
-          el.closest(".sao-net-console") ||
-          el.closest(".sao-mob-head-bill") ||
-          el.closest(".sao-mob-remain") ||
-          el.closest(".sao-region-all") ||
-          el.closest(".sao-hm-card") ||
-          el.closest(".sao-hm-tip"))
-    );
+    if (el && matchesInternal(el)) return true;
+    if (m.type === "childList") {
+      const nodes = [...(m.addedNodes || []), ...(m.removedNodes || [])];
+      return nodes.length > 0 && nodes.every((n) => n?.nodeType === 1 && matchesInternal(n));
+    }
+    return false;
   });
 }
 

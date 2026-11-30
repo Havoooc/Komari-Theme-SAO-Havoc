@@ -31,11 +31,13 @@ export function createHeatmapView({ document: doc = document, window: win = wind
   let backupData = null;
   let lastDomSyncTs = 0;
   let tipEl = null;
+  let resizeObserver = null;
 
   function ensureTooltip() {
     if (tipEl && doc.body.contains(tipEl)) return tipEl;
     tipEl = doc.createElement("div");
     tipEl.className = "sao-hm-tip";
+    tipEl.setAttribute("role", "tooltip");
     doc.body.appendChild(tipEl);
     return tipEl;
   }
@@ -50,8 +52,9 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     let left = rect.left + rect.width / 2 - tipRect.width / 2;
     let top = rect.top - tipRect.height - 8;
     if (left < 8) left = 8;
-    if (left + tipRect.width > win.innerWidth - 8) left = win.innerWidth - tipRect.width - 8;
+    if (left + tipRect.width > win.innerWidth - 8) left = Math.max(8, win.innerWidth - tipRect.width - 8);
     if (top < 8) top = rect.bottom + 8;
+    if (top + tipRect.height > win.innerHeight - 8) top = Math.max(8, win.innerHeight - tipRect.height - 8);
     tip.style.left = `${Math.round(left)}px`;
     tip.style.top = `${Math.round(top)}px`;
   }
@@ -151,7 +154,9 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     }
 
     card.querySelectorAll(".sao-hm-tab").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.mode === currentMode);
+      const isActive = btn.dataset.mode === currentMode;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
     });
 
     const bkHistory = backupData && typeof backupData.history === "object" ? backupData.history : {};
@@ -172,9 +177,15 @@ export function createHeatmapView({ document: doc = document, window: win = wind
           if (dot.className !== cls) dot.className = cls;
           const sz = rec.size_bytes ? ` · ${escapeHtml(formatBytes(rec.size_bytes))}` : "";
           const atText = escapeHtml(rec.at ? String(rec.at).replace("T", " ").slice(0, 16) : monSlot.key);
+          dot.tabIndex = 0;
+          dot.setAttribute("role", "button");
+          dot.setAttribute("aria-label", `${monSlot.key} 云备份${isOk ? "成功" : "失败"}`);
           dot.dataset.tip = `<div>${escapeHtml(monSlot.key)} 周一 · Google Drive 备份</div><div><span class="${isOk ? "is-bk-ok" : "is-bk-fail"}">${isOk ? "同步成功" : "同步失败"}${sz}</span></div><div>执行时间：${atText}</div>`;
         } else {
           if (dot.className !== "sao-hm-bk-dot") dot.className = "sao-hm-bk-dot";
+          dot.removeAttribute("tabindex");
+          dot.removeAttribute("role");
+          dot.removeAttribute("aria-label");
           if (dot.dataset.tip) delete dot.dataset.tip;
         }
       }
@@ -265,10 +276,10 @@ export function createHeatmapView({ document: doc = document, window: win = wind
             <div class="sao-hm-sub">正在同步流量数据...</div>
           </div>
         </div>
-        <div class="sao-hm-tabs" role="tablist">
-          <button type="button" class="sao-hm-tab is-active" data-mode="daily">每天</button>
-          <button type="button" class="sao-hm-tab" data-mode="weekly">每周</button>
-          <button type="button" class="sao-hm-tab" data-mode="cumulative">累计总量</button>
+        <div class="sao-hm-tabs" role="tablist" aria-label="统计维度">
+          <button type="button" role="tab" aria-selected="true" class="sao-hm-tab is-active" data-mode="daily">每天</button>
+          <button type="button" role="tab" aria-selected="false" class="sao-hm-tab" data-mode="weekly">每周</button>
+          <button type="button" role="tab" aria-selected="false" class="sao-hm-tab" data-mode="cumulative">累计总量</button>
         </div>
       </div>
       <div class="sao-hm-body"><div class="sao-hm-scroll"><div class="sao-hm-bk-track"></div><div class="sao-hm-grid"></div><div class="sao-hm-months"></div></div></div>
@@ -277,12 +288,28 @@ export function createHeatmapView({ document: doc = document, window: win = wind
         <div class="sao-hm-legend"><span class="sao-hm-bk-legend"><b></b>云备份</span><span class="sao-hm-legend-sep" aria-hidden="true"></span><span>少</span><i></i><i data-lv="1"></i><i data-lv="2"></i><i data-lv="3"></i><i data-lv="4"></i><span>多</span></div>
       </div>`;
 
-    card.querySelectorAll(".sao-hm-tab").forEach((btn) => {
+    const tabList = card.querySelector(".sao-hm-tabs");
+    const tabs = [...card.querySelectorAll(".sao-hm-tab")];
+    tabs.forEach((btn) => {
       btn.addEventListener("click", () => {
         currentMode = btn.dataset.mode || "daily";
         hideTooltip();
         render();
       });
+    });
+    tabList?.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(doc.activeElement);
+      if (idx < 0) return;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        tabs[nextIdx].click();
+      }
     });
 
     const bodyEl = card.querySelector(".sao-hm-body");
@@ -297,14 +324,19 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     scroller.addEventListener("touchstart", markUserScrolled, { passive: true });
     scroller.addEventListener("wheel", markUserScrolled, { passive: true });
     scroller.addEventListener("scroll", updateMasks, { passive: true });
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = null;
+    }
     if (typeof win.ResizeObserver === "function") {
-      new win.ResizeObserver(() => {
+      resizeObserver = new win.ResizeObserver(() => {
         const maxScroll = scroller.scrollWidth - scroller.clientWidth;
         if (maxScroll > 2 && !scroller.dataset.userScrolled) {
           scroller.scrollLeft = maxScroll;
         }
         updateMasks();
-      }).observe(scroller);
+      });
+      resizeObserver.observe(scroller);
     }
 
     scroller.addEventListener("mouseover", (e) => {
@@ -312,6 +344,13 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       if (target?.dataset.tip) showTooltip(target, target.dataset.tip);
     });
     scroller.addEventListener("mouseout", (e) => {
+      if (e.target.closest(".sao-hm-cell, .sao-hm-bk-dot")) hideTooltip();
+    });
+    scroller.addEventListener("focusin", (e) => {
+      const target = e.target.closest(".sao-hm-cell, .sao-hm-bk-dot");
+      if (target?.dataset.tip) showTooltip(target, target.dataset.tip);
+    });
+    scroller.addEventListener("focusout", (e) => {
       if (e.target.closest(".sao-hm-cell, .sao-hm-bk-dot")) hideTooltip();
     });
     scroller.addEventListener("click", (e) => {
@@ -330,10 +369,23 @@ export function createHeatmapView({ document: doc = document, window: win = wind
     if (!globalListenersBound) {
       globalListenersBound = true;
       doc.addEventListener("click", hideTooltip);
+      doc.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideTooltip();
+      });
+      doc.addEventListener("visibilitychange", () => {
+        if (doc.hidden) hideTooltip();
+      });
       win.addEventListener("scroll", hideTooltip, true);
     }
     const heroMain = doc.querySelector(".mao-dashboard-hero .mao-hero-main");
-    if (!heroMain) return;
+    if (!heroMain) {
+      hideTooltip();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      return;
+    }
     if (!heroMain.querySelector(".sao-hm-card")) {
       heroMain.appendChild(createHeatmapCard());
       render();

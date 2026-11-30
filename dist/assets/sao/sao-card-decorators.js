@@ -337,7 +337,8 @@ function decorateTrafficAndCompact(root) {
         const img = document.createElement("img");
         img.className = "sao-cur-flag";
         img.src = `/assets/flags/${flagCode}.svg`;
-        img.alt = flagCode.toUpperCase();
+        img.alt = "";
+        img.setAttribute("aria-hidden", "true");
         img.loading = "lazy";
         img.draggable = false;
         priceEl.appendChild(img);
@@ -351,15 +352,22 @@ function decorateTrafficAndCompact(root) {
 }
 
 function decoratePriceChips(root) {
-  for (const chip of root.querySelectorAll(".dstatus-tags-row:not(.dstatus-tags-measure) .dstatus-price-chip:not(.has-sao-flag)")) {
+  for (const chip of root.querySelectorAll(".dstatus-tags-row:not(.dstatus-tags-measure) .dstatus-price-chip")) {
     const code = detectCurrencyFlag(chip.textContent);
-    const img = document.createElement("img");
-    img.className = "sao-cur-flag";
-    img.src = `/assets/flags/${code}.svg`;
-    img.alt = code.toUpperCase();
-    img.loading = "lazy";
-    img.draggable = false;
-    chip.prepend(img);
+    let img = chip.querySelector(":scope > .sao-cur-flag");
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "sao-cur-flag";
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.loading = "lazy";
+      img.draggable = false;
+      chip.prepend(img);
+    }
+    if (chip.dataset.saoFlag !== code) {
+      chip.dataset.saoFlag = code;
+      img.src = `/assets/flags/${code}.svg`;
+    }
     chip.classList.add("has-sao-flag");
   }
 }
