@@ -22,12 +22,16 @@
   content-visibility: visible !important;
 }
 
-@media (min-width: 1180px) {
+.mx-auto.w-full.max-w-430:has(> .home-dashboard) {
+  max-width: 1380px !important;
+}
+
+@media (min-width: 1240px) {
   .grid:has(> .min-w-0 > .server-card) {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
-@media (min-width: 720px) and (max-width: 1179px) {
+@media (min-width: 720px) and (max-width: 1239px) {
   .grid:has(> .min-w-0 > .server-card) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
