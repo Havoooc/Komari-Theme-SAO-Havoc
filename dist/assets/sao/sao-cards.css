@@ -580,6 +580,24 @@ body:has(.home-dashboard) .mao-top-nav-bar > .max-w-430 {
     flex: 1 0 100% !important;
     width: 100% !important;
   }
+  .compact-node-gauge-track {
+    -webkit-mask: none !important;
+    mask: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border-radius: 999px !important;
+  }
+  .compact-node-traffic > .compact-node-traffic-body > .compact-node-gauge-track {
+    background:
+      linear-gradient(
+        to right,
+        transparent 0,
+        transparent var(--compact-gauge-fill, 0%),
+        var(--progress-bg, rgba(15, 23, 42, 0.08)) var(--compact-gauge-fill, 0%),
+        var(--progress-bg, rgba(15, 23, 42, 0.08)) 100%
+      ),
+      linear-gradient(90deg, #10b981 0%, #3b82f6 52%, #f59e0b 84%, #ef4444 100%) !important;
+  }
   .compact-node-traffic-body:not(.has-uptime) {
     display: flex !important;
     flex-direction: column !important;

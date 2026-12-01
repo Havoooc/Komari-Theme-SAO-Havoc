@@ -6,7 +6,8 @@
     <meta
       name="keywords"
       content="VPS Monitor, server monitor, real-time server status, server performance dashboard, monitoring tool" />
-    <meta name="theme-color" content="#f4f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -171,11 +172,11 @@
           return value;
         };
 
-        let appearance = "dark";
+        let appearance = "system";
         try {
-          appearance = readAppearance("appearance") ?? readAppearance("appearance_default") ?? "dark";
+          appearance = readAppearance("appearance") ?? readAppearance("appearance_default") ?? "system";
         } catch {
-          appearance = "dark";
+          appearance = "system";
         }
         const resolved =
           appearance === "system"
@@ -218,7 +219,7 @@
         } catch {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-Z2oZKY3B.js?v=20261121-clean1"></script>
+    <script type="module" crossorigin src="/assets/index-Z2oZKY3B.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Cyuzqnbw.js">
     <link rel="modulepreload" crossorigin href="/assets/charts-lRTmaCY8.js">
     <link rel="modulepreload" crossorigin href="/assets/react-BOHBWzdN.js">
@@ -228,12 +229,36 @@
     <link rel="modulepreload" crossorigin href="/assets/mediaQuery-8KEgw-ZY.js">
     <link rel="stylesheet" crossorigin href="/assets/charts-CnsZ1jie.css">
     <link rel="stylesheet" crossorigin href="/assets/index-Ol0RXH63.css">
-    <link rel="stylesheet" href="/assets/sao/sao-tokens.css?v=20261130-8">
-    <link rel="stylesheet" href="/assets/sao/sao-cards.css?v=20261130-8">
-    <link rel="stylesheet" href="/assets/sao/sao-heatmap.css?v=20261130-8">
-    <script type="module" src="/assets/sao/sao-main.js?v=20261130-8"></script>
+    <link rel="stylesheet" href="/assets/sao/sao-tokens.css?v=20261201-1">
+    <link rel="stylesheet" href="/assets/sao/sao-cards.css?v=20261201-1">
+    <link rel="stylesheet" href="/assets/sao/sao-heatmap.css?v=20261201-1">
+    <style>
+      html,body{margin:0;background:#f4f5f7;color:#18181b}
+      html[data-appearance="dark"],html[data-appearance="dark"] body{background:#09090b;color:#f4f4f5}
+      .sao-boot-shell{max-width:1380px;margin:0 auto;padding:14px 16px 28px;box-sizing:border-box}
+      .sao-boot-bar{height:48px;border-radius:14px;background:rgba(15,23,42,.05);margin-bottom:14px}
+      .sao-boot-hero{height:152px;border-radius:16px;background:rgba(15,23,42,.045);margin-bottom:16px}
+      .sao-boot-grid{display:grid;grid-template-columns:1fr;gap:12px}
+      @media(min-width:720px){.sao-boot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(min-width:1240px){.sao-boot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .sao-boot-card{height:168px;border-radius:16px;background:rgba(15,23,42,.045);animation:sao-boot-pulse 1.5s ease-in-out infinite}
+      html[data-appearance="dark"] .sao-boot-bar,html[data-appearance="dark"] .sao-boot-hero,html[data-appearance="dark"] .sao-boot-card{background:#18181c}
+      @keyframes sao-boot-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+      @media(prefers-reduced-motion:reduce){.sao-boot-card{animation:none}}
+    </style>
+    <script type="module" src="/assets/sao/sao-main.js?v=20261201-1"></script>
   </head>
   <body>
-    <div id="root" class="relative z-30"></div>
+    <div id="root" class="relative z-30">
+      <div class="sao-boot-shell" aria-hidden="true">
+        <div class="sao-boot-bar"></div>
+        <div class="sao-boot-hero"></div>
+        <div class="sao-boot-grid">
+          <div class="sao-boot-card"></div>
+          <div class="sao-boot-card"></div>
+          <div class="sao-boot-card"></div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

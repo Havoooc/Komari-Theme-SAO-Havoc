@@ -214,7 +214,13 @@
 @media (max-width: 640px) {
   .mao-dashboard-hero { gap: 10px !important; margin-bottom: 14px !important; padding: 10px !important; }
   .mao-realtime-chart-canvas-wrap { height: 74px !important; }
-  .sao-hm-card { padding: 11px 12px 10px; gap: 8px; }
+  .sao-hm-card {
+    padding: 11px 12px 10px;
+    gap: 8px;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--sao-hm-fade-bg);
+  }
   .sao-hm-card:has(.sao-hm-body.can-scroll-left) .sao-hm-sub::after {
     content: " · 可左滑";
     color: var(--sao-accent-blue);
@@ -229,16 +235,26 @@
   .sao-hm-bk-dot.is-ok, .sao-hm-bk-dot.is-fail { width: 5.5px; height: 5.5px; }
   .sao-hm-bk-dot.is-ok { box-shadow: 0 0 0 1.5px rgba(16, 185, 129, 0.2); }
   .sao-hm-bk-dot.is-fail { box-shadow: 0 0 0 1.5px rgba(239, 68, 68, 0.22); }
-  .sao-hm-body.can-scroll-left .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 100%);
+  .sao-hm-body::before,
+  .sao-hm-body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.16s ease;
   }
-  .sao-hm-body.can-scroll-right .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  .sao-hm-body::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--sao-hm-fade-bg) 0%, transparent 100%);
   }
-  .sao-hm-body.can-scroll-left.can-scroll-right .sao-hm-scroll {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 26px, #000 calc(100% - 26px), transparent 100%);
+  .sao-hm-body::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--sao-hm-fade-bg) 0%, transparent 100%);
   }
+  .sao-hm-body.can-scroll-left::before { opacity: 1; }
+  .sao-hm-body.can-scroll-right::after { opacity: 1; }
 }

@@ -8,6 +8,7 @@
 
   --sao-surface-tile: #f8fafc;
   --sao-surface-card: rgba(255, 255, 255, 0.78);
+  --sao-hm-fade-bg: #ffffff;
   --sao-surface-pill: #f8fafc;
   --sao-surface-tabs: rgba(0, 0, 0, 0.05);
   --sao-surface-tab-active: #ffffff;
@@ -86,6 +87,7 @@
 
   --sao-surface-tile: rgba(255, 255, 255, 0.068);
   --sao-surface-card: #1f1f24;
+  --sao-hm-fade-bg: #1f1f24;
   --sao-surface-pill: rgba(255, 255, 255, 0.055);
   --sao-surface-tabs: rgba(0, 0, 0, 0.28);
   --sao-surface-tab-active: #383842;
@@ -286,6 +288,75 @@
     border-color: rgba(248, 113, 113, 0.48) !important;
     box-shadow: none !important;
     --progress-bg: #3c3c46 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scrollbar-gutter: auto !important;
+    overscroll-behavior-x: none;
+    background-image: none !important;
+    background-size: auto !important;
+  }
+  .mao-realtime-chart-canvas,
+  .mao-hero-greeting .aurora-text-layer {
+    filter: none !important;
+  }
+  .home-region-capsule,
+  .home-region-capsule[data-looping="true"] {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .overview-card-rating.is-bandwidth-badge .mao-status-dot {
+    animation: none !important;
+  }
+  :root:not([data-appearance="dark"]) .mao-progress-container {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  .control-button,
+  .control-group,
+  .home-footer-capsule,
+  .cost-summary-ball,
+  .node-traffic-popover,
+  .renewal-reminder-panel,
+  .shadcn-hover-card,
+  .sao-hm-tip {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  :root:not([data-appearance="dark"]) .control-button,
+  :root:not([data-appearance="dark"]) .control-group,
+  :root:not([data-appearance="dark"]) .node-traffic-popover,
+  :root:not([data-appearance="dark"]) .renewal-reminder-panel,
+  :root:not([data-appearance="dark"]) .shadcn-hover-card {
+    background: #ffffff !important;
+  }
+  :root[data-appearance="dark"] .control-button,
+  :root[data-appearance="dark"] .control-group,
+  :root[data-appearance="dark"] .node-traffic-popover,
+  :root[data-appearance="dark"] .renewal-reminder-panel,
+  :root[data-appearance="dark"] .shadcn-hover-card {
+    background: #1c1c21 !important;
+  }
+  .dia-sweep-layer,
+  .aurora-text-layer,
+  .mao-bandwidth-track-tx,
+  .mao-bandwidth-track-rx,
+  .mao-bandwidth-dot-wrap,
+  .overview-card-rating.is-bandwidth-badge .mao-status-dot,
+  .home-region-track {
+    will-change: auto !important;
+  }
+  .mao-hero-greeting .dia-sweep-layer {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .mao-hero-greeting .aurora-text-layer {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
 
