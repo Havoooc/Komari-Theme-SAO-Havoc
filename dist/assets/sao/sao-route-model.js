@@ -19,8 +19,9 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
   if (!value) {
     const attempted = Boolean(meta?.last_attempt_at);
     const status = attempted ? "最近探测未得到有效结果" : "尚未探测";
+    const attemptTs = attempted ? Date.parse(meta.last_attempt_at) : NaN;
     const detail = attempted
-      ? `${status}：${new Date(meta.last_attempt_at).toLocaleString("zh-CN")}`
+      ? `${status}：${Number.isFinite(attemptTs) ? new Date(attemptTs).toLocaleString("zh-CN") : "未知"}`
       : status;
     return {
       displayVal: attempted ? "未识别" : "待检测",
@@ -35,8 +36,10 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
 
   const time = meta?.probed_at;
   const isStatic = meta?.static === true;
-  const ageMs = time ? nowMs - Date.parse(time) : Infinity;
-  const stale = !isStatic && (!time || ageMs > STALE_MS);
+  const parsedTs = time ? Date.parse(time) : NaN;
+  const validTime = Number.isFinite(parsedTs);
+  const ageMs = validTime ? nowMs - parsedTs : Infinity;
+  const stale = !isStatic && (!validTime || ageMs > STALE_MS);
   const transientFail = !isStatic && meta?.status === "failed" && ageMs <= TRANSIENT_FAIL_MS;
   const status = isStatic
     ? "已登记"
@@ -63,7 +66,7 @@ export function resolveRouteDisplay(value, meta, nowMs = Date.now()) {
 
   const viaNote = meta?.via ? `（${meta.via}）` : "";
   const partialNote = partial ? " · 末跳未完整响应" : "";
-  const timeStr = time ? new Date(time).toLocaleString("zh-CN") : "未知";
+  const timeStr = validTime ? new Date(parsedTs).toLocaleString("zh-CN") : "未知";
   let reasonText = meta?.reason || "";
   if (reasonText === "no_valid_evidence") reasonText = "本次未取得有效线路证据";
   if (reasonText === "route_change_requires_two_daily_observations") {

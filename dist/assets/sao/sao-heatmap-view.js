@@ -1,6 +1,6 @@
 /** DOM view for the hero traffic consumption heatmap and 38-week Google Drive backup track. */
 
-import { escapeHtml, formatBytes, parseBytesText } from "./sao-format.js";
+import { escapeHtml, formatBytes, formatCstTimestamp, parseBytesText } from "./sao-format.js";
 import {
   DAYS,
   WEEKS,
@@ -162,7 +162,7 @@ export function createHeatmapView({ document: doc = document, window: win = wind
       btn.setAttribute("aria-selected", isActive ? "true" : "false");
     });
 
-    const bkHistory = backupData && typeof backupData.history === "object" ? backupData.history : {};
+    const bkHistory = backupData?.history && typeof backupData.history === "object" ? backupData.history : {};
     const bkTrackEl = card.querySelector(".sao-hm-bk-track");
     if (bkTrackEl) {
       if (bkTrackEl.children.length !== WEEKS) {
@@ -179,7 +179,7 @@ export function createHeatmapView({ document: doc = document, window: win = wind
           const cls = `sao-hm-bk-dot ${isOk ? "is-ok" : "is-fail"}`;
           if (dot.className !== cls) dot.className = cls;
           const sz = rec.size_bytes ? ` · ${escapeHtml(formatBytes(rec.size_bytes))}` : "";
-          const atText = escapeHtml(rec.at ? String(rec.at).replace("T", " ").slice(0, 16) : monSlot.key);
+          const atText = escapeHtml(rec.at ? formatCstTimestamp(rec.at) : monSlot.key);
           dot.tabIndex = 0;
           dot.setAttribute("role", "button");
           dot.setAttribute("aria-label", `${monSlot.key} 云备份${isOk ? "成功" : "失败"}`);

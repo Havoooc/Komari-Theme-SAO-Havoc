@@ -65,6 +65,7 @@ export function createSaoStore(env = {}) {
   const domListeners = new Set();
   let observer = null;
   let timerId = null;
+  let onVisibilityChange = null;
   let rafQueued = false;
 
   const notifyData = () => {
@@ -137,9 +138,10 @@ export function createSaoStore(env = {}) {
       observer.observe(target, { childList: true, subtree: true, characterData: true });
     }
 
-    doc?.addEventListener?.("visibilitychange", () => {
+    onVisibilityChange = () => {
       if (!doc.hidden) refresh(false);
-    });
+    };
+    doc?.addEventListener?.("visibilitychange", onVisibilityChange);
 
     notifyDom();
     refresh(true);
@@ -152,6 +154,10 @@ export function createSaoStore(env = {}) {
     if (observer) {
       observer.disconnect();
       observer = null;
+    }
+    if (onVisibilityChange) {
+      doc?.removeEventListener?.("visibilitychange", onVisibilityChange);
+      onVisibilityChange = null;
     }
     if (timerId !== null) {
       clearInterval(timerId);

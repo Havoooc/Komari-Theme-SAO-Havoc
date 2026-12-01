@@ -16,8 +16,35 @@ export function pad2(n) {
   return n < 10 ? `0${n}` : String(n);
 }
 
+export const CST_OFFSET_MS = 8 * 3600 * 1000;
+
 export function toLocalDateKey(d) {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+export function toCstParts(d = new Date()) {
+  const shifted = new Date(d.getTime() + CST_OFFSET_MS);
+  return {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth(),
+    day: shifted.getUTCDate(),
+    dow: shifted.getUTCDay(),
+    hour: shifted.getUTCHours(),
+    minute: shifted.getUTCMinutes(),
+  };
+}
+
+export function toCstDateKey(d = new Date()) {
+  const p = toCstParts(d);
+  return `${p.year}-${pad2(p.month + 1)}-${pad2(p.day)}`;
+}
+
+export function formatCstTimestamp(iso) {
+  if (!iso) return "";
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return String(iso).replace("T", " ").slice(0, 16);
+  const p = toCstParts(new Date(ts));
+  return `${p.year}-${pad2(p.month + 1)}-${pad2(p.day)} ${pad2(p.hour)}:${pad2(p.minute)}`;
 }
 
 export function formatBytes(bytes) {
@@ -39,7 +66,7 @@ export function parseBytesText(text) {
   if (!text) return 0;
   const m = String(text)
     .replace(/,/g, "")
-    .match(/([\d.]+)\s*(B|KB|MB|GB|TB|PB|KiB|MiB|GiB|TiB)/i);
+    .match(/([\d.]+)\s*(KiB|MiB|GiB|TiB|PiB|KB|MB|GB|TB|PB|B)(?![A-Za-z])/i);
   if (!m) return 0;
   const val = parseFloat(m[1]);
   if (!Number.isFinite(val)) return 0;
@@ -54,6 +81,7 @@ export function parseBytesText(text) {
     TB: 1024 ** 4,
     TIB: 1024 ** 4,
     PB: 1024 ** 5,
+    PIB: 1024 ** 5,
   }[m[2].toUpperCase()] || 1;
   return Math.round(val * mult);
 }
@@ -69,6 +97,7 @@ export function shortUnit(unit) {
 
 export function formatTileSpec(metricKey, detail, numVal, cpuCores) {
   if (metricKey === "load") {
+    if (!Number.isFinite(numVal)) return "--";
     const ratio = numVal / Math.max(1, cpuCores);
     if (ratio < 0.7) return "空闲平稳";
     if (ratio <= 1.2) return "中等负载";

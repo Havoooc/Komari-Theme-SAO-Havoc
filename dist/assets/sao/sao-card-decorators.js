@@ -142,7 +142,7 @@ function decorateHealthTiles(root) {
       const pct = Math.max(0, Math.min(100, metricKey === "load" ? (safeNum / cpuCores) * 100 : safeNum));
       const fillPct = pct <= 0 ? 0 : +Math.min(100, Math.max(pct, 3.5)).toFixed(2);
       const dispVal = rawVal || (metricKey === "load" ? "0.00" : "0");
-      const specVal = formatTileSpec(metricKey, rawDetail, safeNum, cpuCores);
+      const specVal = formatTileSpec(metricKey, rawDetail, numVal, cpuCores);
       const sig = `${metricKey}|${labelText}|${dispVal}|${rawUnit}|${fillPct}|${specVal}`;
 
       if (item.dataset.saoMetric !== metricKey) item.dataset.saoMetric = metricKey;
@@ -337,7 +337,7 @@ function decorateTrafficAndCompact(root) {
     if (priceVal && priceVal !== "--" && priceVal !== "-") {
       const priceEl = document.createElement("span");
       priceEl.className = "sao-mob-price-pill tabular";
-      if (priceVal !== "免费") {
+      if (priceVal !== "免费" && priceVal !== "Free") {
         const img = document.createElement("img");
         img.className = "sao-cur-flag";
         img.src = `/assets/flags/${flagCode}.svg`;
@@ -357,8 +357,15 @@ function decorateTrafficAndCompact(root) {
 
 function decoratePriceChips(root) {
   for (const chip of root.querySelectorAll(".dstatus-tags-row:not(.dstatus-tags-measure) .dstatus-price-chip")) {
-    const code = detectCurrencyFlag(chip.textContent);
+    const text = (chip.textContent || "").trim();
     let img = chip.querySelector(":scope > .sao-cur-flag");
+    if (!text || text === "免费" || text === "Free" || text === "--" || text === "-") {
+      if (img) img.remove();
+      delete chip.dataset.saoFlag;
+      chip.classList.remove("has-sao-flag");
+      continue;
+    }
+    const code = detectCurrencyFlag(text);
     if (!img) {
       img = document.createElement("img");
       img.className = "sao-cur-flag";
@@ -402,8 +409,9 @@ function decorateRegionAllPill(root) {
     allBtn.className = "sao-region-all";
     allBtn.innerHTML = '<span>全部</span><span class="sao-region-all-cnt tabular"></span>';
     allBtn.addEventListener("click", () => {
-      const activeChip = capsule.querySelector(
-        '.home-region-set:first-child .home-region-chip[data-active="true"], .home-region-set:first-child .home-region-chip[aria-pressed="true"]'
+      const currentCapsule = allBtn.parentElement?.querySelector(":scope > .home-region-capsule");
+      const activeChip = currentCapsule?.querySelector(
+        '.home-region-set:first-child .home-region-chip[data-active="true"], .home-region-set:first-child .home-region-chip[aria-pressed="true"], .home-region-set:first-child .home-region-chip.is-active'
       );
       if (activeChip) activeChip.click();
     });

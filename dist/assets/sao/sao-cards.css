@@ -47,42 +47,10 @@ body:has(.home-dashboard) .mao-top-nav-bar > .max-w-430 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
-@media (min-width: 1240px) and (max-width: 1360px) {
-  .server-card-content { padding: 15px !important; }
-  .multi-ping-columns { grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr) !important; gap: 10px !important; }
-  .multi-ping-metric-head.has-sao-route { gap: 3.5px; }
-  .sao-rt-chip { min-width: 52px; padding: 0 4px; font-size: 10px; gap: 2px; }
-  .sao-net-console { padding: 9px 10px; gap: 10px; }
-  .sao-net-wing { gap: 7.5px; }
-  .sao-net-badge { width: 26px; height: 26px; }
-  .sao-net-badge svg { width: 13px; height: 13px; }
-  .sao-net-rate { font-size: 15px; }
-  .sao-net-sub { font-size: 10px; }
-}
 @media (min-width: 720px) and (max-width: 1239px) {
   .grid:has(> .min-w-0 > .server-card) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-}
-@media (min-width: 720px) and (max-width: 880px) {
-  .mao-cluster-card { padding: 14px !important; }
-  .server-card-content { padding: 14px !important; }
-  .sao-net-dir-long { display: none; }
-  .sao-net-console { padding: 8.5px 10px; gap: 10px; }
-  .sao-net-wing { gap: 8px; }
-  .sao-net-badge { width: 26px; height: 26px; }
-  .sao-net-rate { font-size: 14.5px; }
-  .multi-ping-columns { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.9fr) !important; gap: 8px !important; }
-  .multi-ping-metric-head.has-sao-route { gap: 3px; }
-  .multi-ping-metric-head.has-sao-route .multi-ping-name { font-size: 10.5px; }
-  .sao-rt-carrier-dot { width: 4px; height: 4px; }
-  .sao-rt-chip { min-width: 50px; width: auto; height: 16px; padding: 0 3.5px; font-size: 9.2px; gap: 2px; }
-  .sao-rt-chip-arrow { font-size: 8px; }
-  .server-card-footer { gap: 6px !important; }
-  .server-card-footer > .server-card-meta-grid { gap: 8px !important; }
-  .server-card-footer .server-card-meta-label { font-size: 11px !important; gap: 3px !important; }
-  .server-card-footer .server-card-meta-value { font-size: 12px !important; }
-  .dstatus-price-chip.has-sao-flag { padding: 2px 7px !important; font-size: 11px !important; }
 }
 
 .sao-rt-chip {
@@ -326,13 +294,15 @@ body:has(.home-dashboard) .mao-top-nav-bar > .max-w-430 {
   border: 1.5px dashed rgba(248, 113, 113, 0.48) !important;
   --progress-bg: #3c3c46 !important;
 }
-.server-card.is-offline:hover,
-.compact-node-card.is-offline:hover {
-  border-color: rgba(239, 68, 68, 0.62) !important;
-}
-:root[data-appearance="dark"] .server-card.is-offline:hover,
-:root[data-appearance="dark"] .compact-node-card.is-offline:hover {
-  border-color: rgba(248, 113, 113, 0.68) !important;
+@media (hover: hover) {
+  .server-card.is-offline:hover,
+  .compact-node-card.is-offline:hover {
+    border-color: rgba(239, 68, 68, 0.62) !important;
+  }
+  :root[data-appearance="dark"] .server-card.is-offline:hover,
+  :root[data-appearance="dark"] .compact-node-card.is-offline:hover {
+    border-color: rgba(248, 113, 113, 0.68) !important;
+  }
 }
 
 /* Mobile Compact Header Billing Pills */
@@ -523,6 +493,40 @@ body:has(.home-dashboard) .mao-top-nav-bar > .max-w-430 {
 }
 .mao-cluster-card .home-sort-item {
   border-radius: 8px !important;
+}
+
+@media (min-width: 1240px) and (max-width: 1360px) {
+  .server-card-content { padding: 15px !important; }
+  .multi-ping-columns { grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr) !important; gap: 10px !important; }
+  .multi-ping-metric-head.has-sao-route { gap: 3.5px; }
+  .sao-rt-chip { min-width: 52px; padding: 0 4px; font-size: 10px; gap: 2px; }
+  .sao-net-console { padding: 9px 10px; gap: 10px; }
+  .sao-net-wing { gap: 7.5px; }
+  .sao-net-badge { width: 26px; height: 26px; }
+  .sao-net-badge svg { width: 13px; height: 13px; }
+  .sao-net-rate { font-size: 15px; }
+  .sao-net-sub { font-size: 10px; }
+}
+
+@media (min-width: 720px) and (max-width: 880px) {
+  .mao-cluster-card { padding: 14px !important; }
+  .server-card-content { padding: 14px !important; }
+  .sao-net-dir-long { display: none; }
+  .sao-net-console { padding: 8.5px 10px; gap: 10px; }
+  .sao-net-wing { gap: 8px; }
+  .sao-net-badge { width: 26px; height: 26px; }
+  .sao-net-rate { font-size: 14.5px; }
+  .multi-ping-columns { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.9fr) !important; gap: 8px !important; }
+  .multi-ping-metric-head.has-sao-route { gap: 3px; }
+  .multi-ping-metric-head.has-sao-route .multi-ping-name { font-size: 10.5px; }
+  .sao-rt-carrier-dot { width: 4px; height: 4px; }
+  .sao-rt-chip { min-width: 50px; width: auto; height: 16px; padding: 0 3.5px; font-size: 9.2px; gap: 2px; }
+  .sao-rt-chip-arrow { font-size: 8px; }
+  .server-card-footer { gap: 6px !important; }
+  .server-card-footer > .server-card-meta-grid { gap: 8px !important; }
+  .server-card-footer .server-card-meta-label { font-size: 11px !important; gap: 3px !important; }
+  .server-card-footer .server-card-meta-value { font-size: 12px !important; }
+  .dstatus-price-chip.has-sao-flag { padding: 2px 7px !important; font-size: 11px !important; }
 }
 
 @media (max-width: 820px) {

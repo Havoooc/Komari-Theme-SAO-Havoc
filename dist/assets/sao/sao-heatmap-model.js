@@ -1,6 +1,8 @@
 /** Pure heatmap calendar math, traffic history localStorage merge, and quantile levels. */
 
-import { toLocalDateKey } from "./sao-format.js";
+import { pad2, toCstDateKey, toCstParts } from "./sao-format.js";
+
+const DAY_MS = 24 * 3600 * 1000;
 
 export const WEEKS = 38;
 export const DAYS = WEEKS * 7;
@@ -53,7 +55,7 @@ export function mergeTrafficArchiveDays(currentMap, days) {
 
 export function mergeTodayTotal(currentMap, domTodayBytes, now = new Date()) {
   if (domTodayBytes <= 0) return { map: currentMap, changed: false };
-  const todayKey = toLocalDateKey(now);
+  const todayKey = toCstDateKey(now);
   const cur = currentMap[todayKey] || { up: 0, down: 0, total: 0 };
   if (domTodayBytes > (Number(cur.total) || 0)) {
     return {
@@ -65,22 +67,20 @@ export function mergeTodayTotal(currentMap, domTodayBytes, now = new Date()) {
 }
 
 export function buildCalendarSlots(dailyMap, now = new Date()) {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const todayKey = toLocalDateKey(today);
-  const todayDowMon = (today.getDay() + 6) % 7;
+  const todayParts = toCstParts(now);
+  const todayUtcMs = Date.UTC(todayParts.year, todayParts.month, todayParts.day);
+  const todayKey = `${todayParts.year}-${pad2(todayParts.month + 1)}-${pad2(todayParts.day)}`;
+  const todayDowMon = (todayParts.dow + 6) % 7;
 
-  const endDate = new Date(today);
-  endDate.setDate(today.getDate() + (6 - todayDowMon));
-
-  const startDate = new Date(endDate);
-  startDate.setDate(endDate.getDate() - (DAYS - 1));
+  const endUtcMs = todayUtcMs + (6 - todayDowMon) * DAY_MS;
+  const startUtcMs = endUtcMs - (DAYS - 1) * DAY_MS;
 
   const slots = [];
   for (let i = 0; i < DAYS; i++) {
-    const d = new Date(startDate);
-    d.setDate(startDate.getDate() + i);
-    const key = toLocalDateKey(d);
-    const isFuture = d.getTime() > today.getTime();
+    const slotUtcMs = startUtcMs + i * DAY_MS;
+    const d = new Date(slotUtcMs);
+    const key = `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+    const isFuture = slotUtcMs > todayUtcMs;
     const rec = dailyMap[key] || { up: 0, down: 0 };
     const up = Number(rec.up) || 0;
     const down = Number(rec.down) || 0;
@@ -90,7 +90,7 @@ export function buildCalendarSlots(dailyMap, now = new Date()) {
       weekIndex: Math.floor(i / 7),
       date: d,
       key,
-      dow: d.getDay(),
+      dow: d.getUTCDay(),
       isFuture,
       isToday: key === todayKey,
       up,
@@ -122,7 +122,7 @@ export function buildMonthLabels(slots) {
   let lastMonth = -1;
   let lastFilledIdx = -1;
   for (let w = 0; w < WEEKS; w++) {
-    const m = slots[w * 7].date.getMonth();
+    const m = slots[w * 7].date.getUTCMonth();
     if (m !== lastMonth && (w === 0 || w - lastFilledIdx >= 3)) {
       spans[w] = `${m + 1}月`;
       lastMonth = m;

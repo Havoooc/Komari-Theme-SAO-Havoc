@@ -30,7 +30,7 @@
         if (typeof window !== "undefined" && typeof window.fetch === "function") {
           const origFetch = window.fetch.bind(window);
           window.fetch = (input, init) => {
-            const url = typeof input === "string" ? input : input?.url || "";
+            const url = typeof input === "string" ? input : input instanceof URL ? input.href : input?.url || "";
             if (url.includes("api.github.com/repos/") || url.includes("raw.githubusercontent.com/WAOR/") || url.includes("raw.githubusercontent.com/komari-monitor/komari/refs/heads/main/README.md")) {
               return Promise.resolve(
                 new Response(JSON.stringify({ tag_name: "v2.0.0", name: "SAO-Havoc" }), {
@@ -53,25 +53,22 @@
             // Mock 纯前端开发预览时跳过预加载，避免打到未启动的本地后端端口并污染首屏
             let isMock = search.includes("mock=1") || search.includes("mock=true");
             if (!isMock && !search.includes("mock=0")) {
+              const isLocalDev =
+                window.location.port === "5173" ||
+                window.location.port === "5174" ||
+                window.location.port === "5175" ||
+                window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1";
               try {
                 const stored = sessionStorage.getItem("komari_dev_mock");
-                isMock = stored
-                  ? stored === "1"
-                  : window.location.port === "5173" ||
-                    window.location.port === "5174" ||
-                    window.location.port === "5175" ||
-                    window.location.hostname === "localhost" ||
-                    window.location.hostname === "127.0.0.1";
+                isMock = stored ? stored === "1" : isLocalDev;
               } catch {
-                isMock = true;
+                isMock = isLocalDev;
               }
             }
             if (isMock) return;
 
-            const p = window.location.pathname || "/";
-            const dir = p.endsWith("/") ? p : p.substring(0, p.lastIndexOf("/") + 1);
-            const prefix = dir === "/" ? "" : dir.replace(/\/+$/, "");
-            const base = prefix ? prefix : "";
+            const base = "";
             const headers = { Accept: "application/json" };
             const opts = { credentials: "include", headers };
             const rpcHeaders = { Accept: "application/json", "Content-Type": "application/json" };
@@ -229,9 +226,9 @@
     <link rel="modulepreload" crossorigin href="/assets/mediaQuery-8KEgw-ZY.js">
     <link rel="stylesheet" crossorigin href="/assets/charts-CnsZ1jie.css">
     <link rel="stylesheet" crossorigin href="/assets/index-Ol0RXH63.css">
-    <link rel="stylesheet" href="/assets/sao/sao-tokens.css?v=20261201-1">
-    <link rel="stylesheet" href="/assets/sao/sao-cards.css?v=20261201-1">
-    <link rel="stylesheet" href="/assets/sao/sao-heatmap.css?v=20261201-1">
+    <link rel="stylesheet" href="/assets/sao/sao-tokens.css?v=20261201-2">
+    <link rel="stylesheet" href="/assets/sao/sao-cards.css?v=20261201-2">
+    <link rel="stylesheet" href="/assets/sao/sao-heatmap.css?v=20261201-2">
     <style>
       html,body{margin:0;background:#f4f5f7;color:#18181b}
       html[data-appearance="dark"],html[data-appearance="dark"] body{background:#09090b;color:#f4f4f5}
@@ -246,7 +243,7 @@
       @keyframes sao-boot-pulse{0%,100%{opacity:1}50%{opacity:.55}}
       @media(prefers-reduced-motion:reduce){.sao-boot-card{animation:none}}
     </style>
-    <script type="module" src="/assets/sao/sao-main.js?v=20261201-1"></script>
+    <script type="module" src="/assets/sao/sao-main.js?v=20261201-2"></script>
   </head>
   <body>
     <div id="root" class="relative z-30">
